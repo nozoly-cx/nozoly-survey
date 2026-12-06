@@ -498,24 +498,15 @@
       });
     }
 
-    var SITE_STAGE_URLS = {
-      1: "https://sites.google.com/view/nozolycx/nozoly-stage-1-pre-travel-preparation",
-      2: "https://sites.google.com/view/nozolycx/nozoly-stage-2-arrival-reception",
-      3: "https://sites.google.com/view/nozolycx/nozoly-stage-3-transport-to-accommodation",
-      4: "https://sites.google.com/view/nozolycx/nozoly-stage-4-accommodation-housing",
-      5: "https://sites.google.com/view/nozolycx/nozoly-stage-5-holy-mosque-tawaf-sai",
-      6: "https://sites.google.com/view/nozolycx/nozoly-stage-6-mina-day-of-tarwiyah",
-      7: "https://sites.google.com/view/nozolycx/nozoly-stage-7-day-of-arafah",
-      8: "https://sites.google.com/view/nozolycx/nozoly-stage-8-stay-at-muzdalifah",
-      9: "https://sites.google.com/view/nozolycx/nozoly-stage-9-day-of-sacrifice-eid-al-adha",
-      10: "https://sites.google.com/view/nozolycx/nozoly-stage-10-tawaf-al-ifadah-sai",
-      11: "https://sites.google.com/view/nozolycx/nozoly-stage-11-days-of-tashreeq-jamarat",
-      12: "https://sites.google.com/view/nozolycx/nozoly-stage-12-tawaf-al-wada-farewell",
-      13: "https://sites.google.com/view/nozolycx/nozoly-stage-13-departure-return"
-    };
+   var GITHUB_SURVEY_BASE_URL = "https://nozoly-cx.github.io/nozoly-survey/";
+    var MAIN_ADMIN_URL = GITHUB_SURVEY_BASE_URL + "?admin=1";
 
     function getStageSiteUrl(stageNum) {
-      return SITE_STAGE_URLS[Number(stageNum)] || MAIN_ADMIN_URL;
+      var st = Number(stageNum);
+      if (st >= 1 && st <= 13) {
+        return GITHUB_SURVEY_BASE_URL + "?stage=" + st + "&lock=1";
+      }
+      return MAIN_ADMIN_URL;
     }
 
     function printAllQrCards() {
