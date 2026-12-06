@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Nozoly CX | قياس تجربة ورضا الحجاج - نزلي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #F4F7FB;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .nozoly-header {
+      background: linear-gradient(135deg, #1A4B82 0%, #103158 100%);
+    }
+    .card-box {
+      background: #FFFFFF;
+      border-radius: 18px;
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 4px 15px rgba(26,75,130,0.05);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-box.answered {
+      border-color: #1A4B82;
+      box-shadow: 0 6px 20px -4px rgba(26,75,130,0.14);
+    }
+    .lang-card {
+      transition: all 0.22s ease;
+    }
+    .lang-card.active {
+      border-color: #1A4B82 !important;
+      background-color: #EBF2FA !important;
+      box-shadow: 0 4px 12px rgba(26,75,130,0.12);
+    }
+    .lang-card.active .lang-badge {
+      background-color: #1A4B82;
+      color: #FFFFFF;
+    }
+    .lang-card.active .lang-check {
+      color: #1A4B82;
+    }
+    .choice-btn {
+      transition: all 0.2s ease;
+    }
+    .choice-btn.active {
+      background-color: #1A4B82 !important;
+      color: #FFFFFF !important;
+      border-color: #1A4B82 !important;
+      box-shadow: 0 6px 14px rgba(26,75,130,0.22);
+    }
+    .choice-btn.urgent-active {
+      background-color: #DC2626 !important;
+      color: #FFFFFF !important;
+      border-color: #DC2626 !important;
+      box-shadow: 0 6px 14px rgba(220,38,38,0.3);
+    }
+    .face-btn {
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 2px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+    .face-btn:hover {
+      transform: translateY(-2px);
+    }
+    .face-btn:active {
+      transform: scale(0.94);
+    }
+    .face-1.active {
+      background: #EF4444 !important;
+      border-color: #DC2626 !important;
+      color: #FFFFFF !important;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px -3px rgba(239,68,68,0.45);
+    }
+    .face-2.active {
+      background: #F97316 !important;
+      border-color: #EA580C !important;
+      color: #FFFFFF !important;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px -3px rgba(249,115,22,0.45);
+    }
+    .face-3.active {
+      background: #F59E0B !important;
+      border-color: #D97706 !important;
+      color: #FFFFFF !important;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px -3px rgba(245,158,11,0.45);
+    }
+    .face-4.active {
+      background: #22C55E !important;
+      border-color: #16A34A !important;
+      color: #FFFFFF !important;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px -3px rgba(34,197,94,0.45);
+    }
+    .face-5.active {
+      background: #15803D !important;
+      border-color: #166534 !important;
+      color: #FFFFFF !important;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px -3px rgba(21,128,61,0.48);
+    }
+    .face-btn.active i, .face-btn.active span {
+      color: #FFFFFF !important;
+    }
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeInSlide 0.3s ease-out forwards;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+    }
+    .q-icon-badge { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-6">
+
+  <!-- الشريط العلوي بشعار نزلي -->
+  <header class="nozoly-header text-white sticky top-0 z-40 shadow-lg no-print border-b border-teal-400/20">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="bg-white px-3 py-1.5 rounded-2xl shadow-md border-2 border-[#008B9B]/30 flex items-center justify-center shrink-0">
+          <img src="https://drive.google.com/thumbnail?id=13t9SWhXghQBdu1Q76o6B8Pt5tENlYxG_&sz=w400" alt="NOZOLY" class="h-10 w-auto object-contain" />
+        </div>
+        <div>
+          <h1 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#22D3EE] inline-block animate-pulse"></span>
+            <span>NOZOLY</span>
+          </h1>
+          <p id="subHeaderTitle" class="text-[11px] text-cyan-100 font-semibold mt-0.5">قياس التجربة ورضا الحجاج</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="adminHeaderTools" class="flex items-center gap-2">
+          <span id="headerStageBadge" class="bg-white/15 border border-white/25 text-xs font-bold px-3 py-1.5 rounded-xl">مرحلة 1</span>
+          <button type="button" onclick="openAdminModal()" title="إدارة رموز QR Code ومزامنة الشيت"
+            class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition">
+            <i class="fa-solid fa-gear text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-[#0F2D52] px-4 py-2 border-t border-white/10">
+      <div class="max-w-2xl mx-auto flex items-center justify-between text-[11px] text-cyan-100 mb-1.5">
+        <span id="stepProgressText">الخطوة 1 من 2: اللغة والبيانات الأساسية</span>
+        <span id="stepProgressPct" class="bg-[#008B9B]/50 text-white px-2 py-0.5 rounded font-bold border border-cyan-300/30">33%</span>
+      </div>
+      <div class="max-w-2xl mx-auto w-full bg-white/15 h-2 rounded-full overflow-hidden">
+        <div id="progressBar" class="bg-gradient-to-l from-[#008B9B] via-[#22D3EE] to-white h-full transition-all duration-500" style="width: 33%"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-2xl w-full mx-auto px-4 mt-5 space-y-5 no-print">
+
+    <!-- بطاقة تعريف المرحلة -->
+    <div class="card-box p-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1A4B82] to-[#008B9B] text-white flex flex-col items-center justify-center font-extrabold shadow shrink-0">
+          <span id="stageBadgeLabel" class="text-[9px] opacity-85">مرحلة</span>
+          <span id="stageBadgeNum" class="text-lg leading-none">1</span>
+        </div>
+        <div>
+          <span class="text-[11px] bg-[#EBF2FA] text-[#1A4B82] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+            <i class="fa-solid fa-qrcode text-[10px]"></i>
+            <span id="autoDetectText">تم التحديد تلقائياً عبر رمز QR Code</span>
+          </span>
+          <h2 id="currentStageTitle" class="text-base sm:text-lg font-extrabold text-slate-800 mt-1">مرحلة 1: قبل السفر والاستعداد</h2>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="bannerQrBtn" onclick="openSingleQrModal()" title="رمز QR Code للمرحلة"
+          class="w-9 h-9 rounded-xl bg-[#EBF2FA] hover:bg-[#1A4B82] text-[#1A4B82] hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-qrcode text-sm"></i>
+        </button>
+        <span id="questionsCountBadge" class="bg-[#EBF2FA] text-[#1A4B82] text-xs font-extrabold px-3 py-1.5 rounded-xl">14 سؤالاً</span>
+      </div>
+    </div>
+
+    <!-- الخطوة 1: اللغة والبيانات الأساسية -->
+    <section id="step1Section" class="space-y-5 animate-fade">
+
+      <!-- اختيار اللغة -->
+      <div class="card-box p-5">
+        <label class="block text-sm font-extrabold text-slate-800 mb-3">
+          <i class="fa-solid fa-globe text-[#1A4B82] mx-1"></i>
+          اختر اللغة / Select Language / Pilih Bahasa <span class="text-red-500">*</span>
+        </label>
+        <div class="grid grid-cols-3 gap-3">
+          <button type="button" onclick="selectLanguage('Bahasa Melayu')" id="langBtn_MS" class="lang-card p-3.5 rounded-2xl border-2 border-slate-200 text-center bg-white">
+            <div class="lang-badge w-9 h-9 mx-auto rounded-xl bg-[#EBF2FA] text-[#1A4B82] font-extrabold flex items-center justify-center text-xs mb-1.5 transition">MY</div>
+            <div class="font-extrabold text-xs sm:text-sm text-slate-800">Bahasa Melayu</div>
+            <div class="text-[10px] text-slate-400">اللغة الماليزية</div>
+            <i class="fa-solid fa-circle-check lang-check text-slate-200 text-base mt-1.5"></i>
+          </button>
+          <button type="button" onclick="selectLanguage('English')" id="langBtn_EN" class="lang-card p-3.5 rounded-2xl border-2 border-slate-200 text-center bg-white">
+            <div class="lang-badge w-9 h-9 mx-auto rounded-xl bg-[#EBF2FA] text-[#1A4B82] font-extrabold flex items-center justify-center text-xs mb-1.5 transition">EN</div>
+            <div class="font-extrabold text-xs sm:text-sm text-slate-800">English</div>
+            <div class="text-[10px] text-slate-400">اللغة الإنجليزية</div>
+            <i class="fa-solid fa-circle-check lang-check text-slate-200 text-base mt-1.5"></i>
+          </button>
+          <button type="button" onclick="selectLanguage('العربية')" id="langBtn_AR" class="lang-card active p-3.5 rounded-2xl border-2 border-slate-200 text-center bg-white">
+            <div class="lang-badge w-9 h-9 mx-auto rounded-xl bg-[#EBF2FA] text-[#1A4B82] font-extrabold flex items-center justify-center text-xs mb-1.5 transition">ع</div>
+            <div class="font-extrabold text-xs sm:text-sm text-slate-800">العربية</div>
+            <div class="text-[10px] text-slate-400">Arabic</div>
+            <i class="fa-solid fa-circle-check lang-check text-slate-200 text-base mt-1.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- حقول البيانات الأساسية -->
+      <div class="card-box p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 class="font-extrabold text-[#1A4B82] text-base flex items-center gap-2">
+            <i class="fa-solid fa-id-card"></i>
+            <span id="basicInfoHeading">البيانات الأساسية</span>
+          </h3>
+          <span id="todayDateBadge" class="text-xs font-bold bg-[#EBF2FA] text-[#1A4B82] px-3 py-1 rounded-lg"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- التاريخ -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label id="lblDate" class="block text-xs font-extrabold text-slate-700">التاريخ *</label>
+              <span id="dateLockBadge" class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded inline-flex items-center gap-1">
+                <i class="fa-solid fa-lock text-[9px]"></i> <span id="dateLockText">تلقائي</span>
+              </span>
+            </div>
+            <input type="date" id="submissionDateInput" readonly disabled
+              class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-600 bg-slate-100 cursor-not-allowed">
+          </div>
+
+          <!-- مرحلة الحج -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label id="lblStage" class="block text-xs font-extrabold text-slate-700">مرحلة الحج *</label>
+              <span id="stageLockBadge" class="hidden text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded inline-flex items-center gap-1">
+                <i class="fa-solid fa-lock text-[9px]"></i> <span id="stageLockText">مقفلة</span>
+              </span>
+            </div>
+            <select id="stageSelectInput" onchange="changeStage(this.value)"
+              class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-white focus:outline-none focus:border-[#1A4B82]">
+            </select>
+          </div>
+        </div>
+
+        <!-- الجنسية -->
+        <div>
+          <label id="lblNationality" class="block text-xs font-extrabold text-slate-700 mb-2">الجنسية *</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="selectNationality('ماليزي')" id="natBtn_MY" class="choice-btn py-3 px-4 rounded-2xl border-2 border-slate-200 font-bold text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-passport"></i> <span id="natText_MY">ماليزي (Malaysian)</span>
+            </button>
+            <button type="button" onclick="selectNationality('أخرى')" id="natBtn_OT" class="choice-btn py-3 px-4 rounded-2xl border-2 border-slate-200 font-bold text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-earth-asia"></i> <span id="natText_OT">أخرى (Other)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- رقم المركز ورقم الفوج -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label id="lblCenter" class="block text-xs font-extrabold text-slate-700 mb-1.5">رقم المركز *</label>
+            <input type="number" id="centerNumberInput" placeholder="مثال: 105" class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-[#1A4B82]">
+          </div>
+          <div>
+            <label id="lblGroup" class="block text-xs font-extrabold text-slate-700 mb-1.5">رقم الفوج *</label>
+            <input type="number" id="groupNumberInput" placeholder="مثال: 12" class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-[#1A4B82]">
+          </div>
+        </div>
+
+        <!-- الجنس -->
+        <div>
+          <label id="lblGender" class="block text-xs font-extrabold text-slate-700 mb-2">الجنس *</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="selectGender('ذكر')" id="genBtn_M" class="choice-btn py-3 px-4 rounded-2xl border-2 border-slate-200 font-bold text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-mars"></i> <span id="genText_M">ذكر (Male)</span>
+            </button>
+            <button type="button" onclick="selectGender('أنثى')" id="genBtn_F" class="choice-btn py-3 px-4 rounded-2xl border-2 border-slate-200 font-bold text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-venus"></i> <span id="genText_F">أنثى (Female)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- الفئة العمرية -->
+        <div>
+          <label id="lblAge" class="block text-xs font-extrabold text-slate-700 mb-1.5">الفئة العمرية *</label>
+          <select id="ageGroupSelect" class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-white focus:outline-none focus:border-[#1A4B82]"></select>
+        </div>
+
+        <!-- تحتاج مساعدة خاصة؟ -->
+        <div>
+          <label id="lblNeedHelp" class="block text-xs font-extrabold text-slate-700 mb-2">تحتاج مساعدة خاصة؟ *</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="selectAssistance('نعم')" id="helpBtn_Yes" class="choice-btn py-3 px-4 rounded-2xl border-2 border-slate-200 font-bold text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-bell"></i> <span id="helpTxt_Yes">نعم</span>
+            </button>
+            <button type="button" onclick="selectAssistance('لا')" id="helpBtn_No" class="choice-btn py-3 px-4 rounded-2xl border-2 border-slate-200 font-bold text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-check"></i> <span id="helpTxt_No">لا</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="step1Error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-3 rounded-xl"></div>
+
+        <button type="button" onclick="goToStep2()" id="btnStartStage" class="w-full bg-[#1A4B82] hover:bg-[#103158] active:scale-[0.99] text-white font-extrabold py-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-base">
+          <span id="txtStartStage">بدء تقييم المرحلة</span>
+          <i id="iconStartArrow" class="fa-solid fa-arrow-left text-sm"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- الخطوة 2: أسئلة المرحلة بالفيسات الملونة -->
+    <section id="step2Section" class="hidden space-y-4 animate-fade">
+      <div class="bg-[#1A4B82] text-white p-4 rounded-2xl flex items-center justify-between shadow-md">
+        <div>
+          <h3 id="rateCriteriaTitle" class="font-extrabold text-sm sm:text-base">تقييم معايير المرحلة</h3>
+          <p id="rateCriteriaSub" class="text-[11px] text-blue-100 mt-0.5">1 = غير راضٍ إطلاقاً (أحمر) | 5 = راضٍ تماماً (أخضر)</p>
+        </div>
+        <span id="answeredCounter" class="bg-white/20 border border-white/25 px-3.5 py-1.5 rounded-xl text-xs font-extrabold shrink-0">0 / 14</span>
+      </div>
+
+      <div id="questionsContainer" class="space-y-3.5"></div>
+
+      <div id="step2Error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-3.5 rounded-xl"></div>
+
+      <div class="card-box p-5 space-y-2">
+        <label id="lblNotes" class="block font-extrabold text-slate-800 text-sm">ملاحظات أو مقترحات إضافية (اختياري)</label>
+        <textarea id="notesInput" rows="3" placeholder="اكتب أي ملاحظة أو تفاصيل إضافية هنا..." class="w-full border-2 border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-[#1A4B82]"></textarea>
+      </div>
+
+      <div id="step3Error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-3.5 rounded-xl"></div>
+
+      <div class="flex items-center gap-3 pt-2">
+        <button type="button" onclick="goToStep1()" id="btnBackStep1" class="w-1/3 bg-white hover:bg-slate-50 border-2 border-slate-200 text-slate-700 font-extrabold py-3.5 rounded-2xl text-sm">السابق</button>
+        <button type="button" onclick="submitFinalSurvey()" id="btnSubmitFinal" class="w-2/3 bg-[#1A4B82] hover:bg-[#103158] text-white font-extrabold py-3.5 rounded-2xl text-base shadow-md flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> <span id="txtSubmitBtn">إرسال التقييم</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- شاشة الشكر النهائية -->
+    <section id="thankYouSection" class="hidden card-box p-8 text-center space-y-4 animate-fade">
+      <div class="w-20 h-20 rounded-3xl bg-[#EBF2FA] text-emerald-600 border-2 border-[#008B9B]/30 flex items-center justify-center text-4xl mx-auto shadow">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2 id="thankTitle" class="text-xl sm:text-2xl font-extrabold text-[#1A4B82]">شكراً لمشاركتكم، تقبل الله طاعتكم!</h2>
+      <p id="thankSub" class="text-sm text-slate-600 max-w-md mx-auto">تم تسجيل تقييمكم بنجاح في منظومة نزلي. يمكنك الآن إغلاق هذه الصفحة.</p>
+      <div class="bg-[#F4F7FB] rounded-2xl p-4 text-xs border border-slate-200 max-w-md mx-auto space-y-2 text-slate-700">
+        <div class="flex justify-between py-1 border-b border-slate-200/70">
+          <span id="sumStageLbl" class="font-semibold text-slate-500">المرحلة:</span>
+          <span id="sumStageVal" class="font-bold text-slate-800"></span>
+        </div>
+        <div class="flex justify-between py-1">
+          <span id="sumStatusLbl" class="font-semibold text-slate-500">حالة الحفظ:</span>
+          <span id="sumStatusVal" class="font-bold text-emerald-600">تم الحفظ بنجاح ✓</span>
+        </div>
+      </div>
+      <div class="pt-2">
+        <span class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs px-4 py-2.5 rounded-xl">
+          <i class="fa-solid fa-lock"></i>
+          <span id="closedSubmissionText">تم إكمال التقييم بنجاح ولا يمكن الإرسال مرة أخرى</span>
+        </span>
+      </div>
+
+      <div id="adminResetBox" class="hidden pt-3">
+        <button type="button" onclick="localStorage.clear(); location.reload()" class="bg-[#1A4B82] hover:bg-[#103158] text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow">
+          🔄 فتح استبيان جديد (وضع المسؤول)
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة QR CODE المرحلة الواحدة -->
+  <div id="singleQrModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4" dir="rtl">
+      <div class="flex items-center justify-between border-b pb-3">
+        <span class="font-extrabold text-sm text-[#1A4B82]"><i class="fa-solid fa-qrcode ml-1"></i> رمز QR Code المستقل للمرحلة</span>
+        <button type="button" onclick="closeSingleQrModal()" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="singleQrTitle" class="font-extrabold text-base text-slate-800"></div>
+      <img id="singleQrImg" src="" alt="QR" class="w-48 h-48 mx-auto rounded-2xl border p-2 bg-white">
+      <input type="text" id="singleQrUrl" readonly dir="ltr" class="w-full rounded-xl border bg-slate-50 px-3 py-2 text-[11px] font-mono text-center">
+      <div class="flex gap-2">
+        <button type="button" onclick="copyText(document.getElementById('singleQrUrl').value, 'singleCopyLbl')" class="flex-1 bg-[#1A4B82] text-white text-xs font-extrabold py-3 rounded-xl">
+          <span id="singleCopyLbl">نسخ الرابط</span>
+        </button>
+        <button type="button" onclick="closeSingleQrModal(); openAdminModal();" class="flex-1 bg-[#EBF2FA] text-[#1A4B82] text-xs font-extrabold py-3 rounded-xl">جميع رموز QR Code (13)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة لوحة الإدارة (الروابط الـ 13 ومزامنة الشيت) -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 shadow-2xl max-h-[90vh] flex flex-col" dir="rtl">
+      <div class="flex items-center justify-between border-b pb-4 mb-4">
+        <h3 class="font-extrabold text-base text-[#1A4B82]"><i class="fa-solid fa-sliders ml-1.5"></i> إدارة رموز QR Code للمراحل الـ 13 ومزامنة Google Sheets</h3>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="adminLiveSection" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:12px; margin-bottom:14px; flex-shrink:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+          <strong style="color:#1A4B82; font-size:13px;">📊 الملخص الحي للمنظومة</strong>
+          <div>
+            <button type="button" onclick="loadAdminLiveSummary()" style="background:#E2E8F0; border:none; border-radius:6px; padding:4px 10px; font-size:12px; cursor:pointer;">🔄 تحديث</button>
+            <a id="openSheetBtn" href="#" target="_blank" style="display:none; background:#1A4B82; color:#fff; text-decoration:none; border-radius:6px; padding:4px 12px; font-size:12px; font-weight:bold; margin-right:6px;">📑 فتح Google Sheets</a>
+            <button type="button" id="syncLogicBtn" onclick="runSyncSurveyLogic()" style="display:none; background:#0F2D52; color:#fff; border:none; border-radius:6px; padding:4px 12px; font-size:12px; font-weight:bold; cursor:pointer; margin-right:6px;"><i class="fa-solid fa-rotate"></i> مزامنة Survey_Logic</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; text-align:center; margin-bottom:10px;">
+          <div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px;">
+            <div style="font-size:11px; color:#64748B;">إجمالي الردود (اليوم)</div>
+            <div id="statTotal" style="font-size:15px; font-weight:bold; color:#1A4B82;">...</div>
+          </div>
+          <div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px;">
+            <div style="font-size:11px; color:#64748B;">متوسط الرضا</div>
+            <div id="statAvg" style="font-size:15px; font-weight:bold; color:#008B9B;">...</div>
+          </div>
+          <div style="display:none;">
+            <div id="statUrgent">...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-4">
+        <button type="button" onclick="printAllQrCards()" class="bg-[#1A4B82] hover:bg-[#183158] text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">
+          <i class="fa-solid fa-print ml-1"></i> طباعة رموز QR Code (13)
+        </button>
+      </div>
+      <div id="adminQrGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- صفحة الطباعة للـ QR CODEات الـ 13 -->
+  <div class="hidden print-only p-6" dir="rtl">
+    <h1 class="text-2xl font-black text-center text-[#1A4B82] border-b-2 border-[#1A4B82] pb-3 mb-6"> بطاقات QR Code لتقييم مراحل الحج الـ 13 - شركة نزلي (Nozoly)</h1>
+    <div id="printQrGrid" class="grid grid-cols-2 gap-4"></div>
+  </div>
+
+  <script>
+    var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyekysa2i_rPynlZtkAnU96cl6Kk4FOAWL5idboLtjgaRxrJF9M6w5qepkvlpk3ZE-I/exec";
+    var FALLBACK_WEBAPP_URL = WEB_APP_URL;
+    var MAIN_ADMIN_URL = "https://sites.google.com/view/nozolycx/nozoly-pilgrim-experience-survey";
+
+    // جسر اتصال موحد يعمل مع google.script.run ومع GitHub Pages عبر fetch
+    function callSurveyBackend(funcName, arg, onSuccess, onFailure) {
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        var runner = google.script.run.withSuccessHandler(function(res) {
+          if (onSuccess) onSuccess(res);
+        });
+        if (onFailure) {
+          runner = runner.withFailureHandler(function(err) {
+            onFailure(err);
+          });
+        }
+        if (typeof arg !== "undefined") {
+          runner[funcName](arg);
+        } else {
+          runner[funcName]();
+        }
+        return;
+      }
+
+      var targetUrl = WEB_APP_URL || FALLBACK_WEBAPP_URL;
+      fetch(targetUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: funcName,
+          payload: (typeof arg === "object" && arg !== null) ? arg : { value: arg }
+        })
+      })
+      .then(function(response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function(json) {
+        if (json && json.ok === false) {
+          throw new Error(json.error || "فشل تنفيذ العملية");
+        }
+        if (onSuccess) onSuccess(json && "data" in json ? json.data : json);
+      })
+      .catch(function(err) {
+        if (onFailure) onFailure(err);
+      });
+    }
+
+    var SITE_STAGE_URLS = {
+      1: "https://sites.google.com/view/nozolycx/nozoly-stage-1-pre-travel-preparation",
+      2: "https://sites.google.com/view/nozolycx/nozoly-stage-2-arrival-reception",
+      3: "https://sites.google.com/view/nozolycx/nozoly-stage-3-transport-to-accommodation",
+      4: "https://sites.google.com/view/nozolycx/nozoly-stage-4-accommodation-housing",
+      5: "https://sites.google.com/view/nozolycx/nozoly-stage-5-holy-mosque-tawaf-sai",
+      6: "https://sites.google.com/view/nozolycx/nozoly-stage-6-mina-day-of-tarwiyah",
+      7: "https://sites.google.com/view/nozolycx/nozoly-stage-7-day-of-arafah",
+      8: "https://sites.google.com/view/nozolycx/nozoly-stage-8-stay-at-muzdalifah",
+      9: "https://sites.google.com/view/nozolycx/nozoly-stage-9-day-of-sacrifice-eid-al-adha",
+      10: "https://sites.google.com/view/nozolycx/nozoly-stage-10-tawaf-al-ifadah-sai",
+      11: "https://sites.google.com/view/nozolycx/nozoly-stage-11-days-of-tashreeq-jamarat",
+      12: "https://sites.google.com/view/nozolycx/nozoly-stage-12-tawaf-al-wada-farewell",
+      13: "https://sites.google.com/view/nozolycx/nozoly-stage-13-departure-return"
+    };
+
+    function getStageSiteUrl(stageNum) {
+      return SITE_STAGE_URLS[Number(stageNum)] || MAIN_ADMIN_URL;
+    }
+
+    function printAllQrCards() {
+      var cardsHtml = "";
+      for (var i = 1; i <= 13; i++) {
+        var st = STAGES_DATA[i];
+        var link = getStageSiteUrl(i);
+        var qrPrimary = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&color=1A4B82&bgcolor=FFFFFF&margin=8&data=" + encodeURIComponent(link);
+        var qrBackup = "https://quickchart.io/qr?size=250&margin=1&dark=1A4B82&light=FFFFFF&text=" + encodeURIComponent(link);
+
+        cardsHtml +=
+          '<div class="card">' +
+            '<img class="qr-img" src="' + qrPrimary + '" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + qrBackup + '\';}" alt="QR ' + i + '">' +
+            '<div class="info">' +
+              '<div class="brand">NOZOLY | نزلي</div>' +
+              '<div class="ar">' + st.name.ar + '</div>' +
+              '<div class="ms">' + st.name.ms + '</div>' +
+              '<div class="en">' + st.name.en + '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var win = window.open("", "_blank", "width=950,height=800");
+      if (!win) {
+        alert("يرجى السماح بالنوافذ المنبثقة (Pop-ups) لهذا الموقع لفتح صفحة طباعة رموز QR Code.");
+        return;
+      }
+
+      var docHtml =
+        '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">' +
+        '<title>بطاقات QR Code - نزلي (مراحل الحج الـ 13)</title>' +
+        '<style>' +
+          '@page { size: A4 portrait; margin: 8mm; }' +
+          '* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }' +
+          'body { font-family: Tahoma, Arial, sans-serif; margin: 0; padding: 8px; background: #fff; color: #0f172a; }' +
+          'h1 { text-align: center; color: #1A4B82; font-size: 15px; border-bottom: 2px solid #1A4B82; padding-bottom: 6px; margin: 0 0 8px; }' +
+          '.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }' +
+          '.card { border: 1.5px solid #1A4B82; border-radius: 10px; padding: 6px 9px; display: flex; align-items: center; gap: 9px; break-inside: avoid; page-break-inside: avoid; }' +
+          '.qr-img { width: 70px; height: 70px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 2px; flex-shrink: 0; background: #fff; }' +
+          '.info { min-width: 0; line-height: 1.3; }' +
+          '.brand { font-size: 9.5px; font-weight: bold; color: #1A4B82; }' +
+          '.ar { font-size: 11.5px; font-weight: bold; color: #0f172a; }' +
+          '.ms { font-size: 9.5px; font-weight: bold; color: #334155; }' +
+          '.en { font-size: 9px; color: #64748b; }' +
+        '</style></head><body>' +
+        '<h1>بطاقات QR Code لتقييم مراحل الحج الـ 13 - شركة نزلي (Nozoly)</h1>' +
+        '<div class="grid">' + cardsHtml + '</div>' +
+        '<script>' +
+          'window.addEventListener("load", function() {' +
+            'var imgs = Array.prototype.slice.call(document.images);' +
+            'var checks = imgs.map(function(img) {' +
+              'if (img.complete && img.naturalWidth > 0) return Promise.resolve();' +
+              'return new Promise(function(res) {' +
+                'img.addEventListener("load", res, { once: true });' +
+                'setTimeout(res, 5000);' +
+              '});' +
+            '});' +
+            'Promise.all(checks).then(function() { setTimeout(function() { window.print(); }, 400); });' +
+          '});' +
+        '<' + '/script></body></html>';
+
+      win.document.open();
+      win.document.write(docHtml);
+      win.document.close();
+    }
+
+    var state = {
+      lang: "العربية",
+      step: 1,
+      stageNum: 1,
+      isLocked: false,
+      isAdmin: false,
+      nationality: "",
+      gender: "",
+      assistance: "",
+      overallSat: 0,
+      answers: {}
+    };
+
+    function getSurveyFieldIcon(text) {
+      var t = String(text || "").toLowerCase();
+      if (t.indexOf("تاريخ") !== -1 || t.indexOf("date") !== -1 || t.indexOf("tarikh") !== -1)
+        return { icon: "fa-regular fa-calendar-check", cls: "bg-sky-50 text-sky-600" };
+      if (t.indexOf("مرحلة") !== -1 || t.indexOf("stage") !== -1 || t.indexOf("peringkat") !== -1)
+        return { icon: "fa-solid fa-route", cls: "bg-amber-50 text-amber-600" };
+      if (t.indexOf("جنسية") !== -1 || t.indexOf("nationality") !== -1 || t.indexOf("warganegara") !== -1)
+        return { icon: "fa-solid fa-earth-asia", cls: "bg-emerald-50 text-emerald-600" };
+      if (t.indexOf("مركز") !== -1 || t.indexOf("center") !== -1 || t.indexOf("pusat") !== -1 || t.indexOf("مكتب") !== -1)
+        return { icon: "fa-solid fa-building", cls: "bg-cyan-50 text-[#008B9B]" };
+      if (t.indexOf("فوج") !== -1 || t.indexOf("group") !== -1 || t.indexOf("kumpulan") !== -1)
+        return { icon: "fa-solid fa-people-group", cls: "bg-indigo-50 text-indigo-600" };
+      if (t.indexOf("جنس") !== -1 || t.indexOf("gender") !== -1 || t.indexOf("jantina") !== -1)
+        return { icon: "fa-solid fa-venus-mars", cls: "bg-purple-50 text-purple-600" };
+      if (t.indexOf("عمر") !== -1 || t.indexOf("age") !== -1 || t.indexOf("umur") !== -1)
+        return { icon: "fa-solid fa-user-clock", cls: "bg-teal-50 text-teal-600" };
+      if (t.indexOf("صحي") !== -1 || t.indexOf("health") !== -1 || t.indexOf("kesihatan") !== -1 || t.indexOf("طبي") !== -1)
+        return { icon: "fa-solid fa-heart-pulse", cls: "bg-rose-50 text-rose-600" };
+      if (t.indexOf("حافل") !== -1 || t.indexOf("نقل") !== -1 || t.indexOf("transport") !== -1 || t.indexOf("bas") !== -1 || t.indexOf("سفر") !== -1 || t.indexOf("travel") !== -1)
+        return { icon: "fa-solid fa-bus", cls: "bg-blue-50 text-[#1A4B82]" };
+      if (t.indexOf("سكن") !== -1 || t.indexOf("خيم") !== -1 || t.indexOf("فندق") !== -1 || t.indexOf("accommodation") !== -1 || t.indexOf("khemah") !== -1)
+        return { icon: "fa-solid fa-campground", cls: "bg-amber-50 text-amber-700" };
+      if (t.indexOf("طعام") !== -1 || t.indexOf("إعاشة") !== -1 || t.indexOf("وجب") !== -1 || t.indexOf("food") !== -1 || t.indexOf("meal") !== -1 || t.indexOf("makan") !== -1)
+        return { icon: "fa-solid fa-utensils", cls: "bg-orange-50 text-orange-600" };
+      if (t.indexOf("مشرف") !== -1 || t.indexOf("محسن") !== -1 || t.indexOf("عامل") !== -1 || t.indexOf("staff") !== -1 || t.indexOf("petugas") !== -1)
+        return { icon: "fa-solid fa-user-tie", cls: "bg-indigo-50 text-indigo-700" };
+      if (t.indexOf("رسائل") !== -1 || t.indexOf("تعليمات") !== -1 || t.indexOf("تواصل") !== -1 || t.indexOf("instruction") !== -1 || t.indexOf("arahan") !== -1)
+        return { icon: "fa-solid fa-comments", cls: "bg-sky-50 text-sky-700" };
+      if (t.indexOf("طمأنينة") !== -1 || t.indexOf("شعائر") !== -1 || t.indexOf("طواف") !== -1 || t.indexOf("عرفة") !== -1 || t.indexOf("منى") !== -1 || t.indexOf("مسجد") !== -1)
+        return { icon: "fa-solid fa-mosque", cls: "bg-emerald-50 text-emerald-700" };
+      if (t.indexOf("مساعدة") !== -1 || t.indexOf("help") !== -1 || t.indexOf("bantuan") !== -1)
+        return { icon: "fa-solid fa-headset", cls: "bg-red-50 text-red-600" };
+      if (t.indexOf("ملاحظات") !== -1 || t.indexOf("note") !== -1 || t.indexOf("cadangan") !== -1)
+        return { icon: "fa-regular fa-pen-to-square", cls: "bg-cyan-50 text-[#008B9B]" };
+      return { icon: "fa-solid fa-circle-check", cls: "bg-[#EBF2FA] text-[#1A4B82]" };
+    }
+
+    function decorateSurveyLabels() {
+      document.querySelectorAll("label, .question-title").forEach(function(el) {
+        if (el.querySelector(".q-icon-badge") || el.closest("button")) return;
+        var txt = el.textContent.trim();
+        if (!txt || txt.length > 140) return;
+        var info = getSurveyFieldIcon(txt);
+        var span = document.createElement("span");
+        span.className = "q-icon-badge " + info.cls + " mx-1.5";
+        span.innerHTML = '<i class="' + info.icon + '"></i>';
+        el.insertBefore(span, el.firstChild);
+      });
+    }
+
+    setInterval(decorateSurveyLabels, 500);
+
+    var FACES = [
+      { score: 1, icon: "fa-face-frown-open", color: "text-red-500",     badgeBg: "bg-red-500 text-white",     ar: "غير راضٍ", en: "Poor",      ms: "Lemah" },
+      { score: 2, icon: "fa-face-frown",      color: "text-orange-500",  badgeBg: "bg-orange-500 text-white",  ar: "ضعيف",    en: "Fair",      ms: "Kurang" },
+      { score: 3, icon: "fa-face-meh",        color: "text-amber-500",   badgeBg: "bg-amber-500 text-white",   ar: "مقبول",   en: "Average",   ms: "Sederhana" },
+      { score: 4, icon: "fa-face-smile",      color: "text-green-500",   badgeBg: "bg-green-500 text-white",   ar: "جيد جداً", en: "Good",      ms: "Baik" },
+      { score: 5, icon: "fa-face-laugh-beam", color: "text-emerald-700", badgeBg: "bg-emerald-700 text-white", ar: "ممتاز",   en: "Excellent", ms: "Cemerlang" }
+    ];
+
+    var UI_TEXT = {
+      ar: {
+        subHeader: "قياس تجربة ورضا الحجاج",
+        stageBadge: "مرحلة",
+        autoDetect: "تم التحديد تلقائياً عبر رمز QR Code",
+        qUnit: "سؤالاً",
+        p1: "الخطوة 1 من 2: اللغة والبيانات الأساسية",
+        p2: "الخطوة 2 من 2: تقييم معايير المرحلة",
+        p3: "الخطوة 3 من 2: الانطباع العام والمساعدة",
+        p4: "تم إرسال التقييم بنجاح",
+        basicInfo: "البيانات الأساسية",
+        lblDate: "التاريخ *",
+        dateLock: "تلقائي",
+        lblStage: "مرحلة الحج *",
+        stageLock: "مقفلة",
+        lblNat: "الجنسية *",
+        natMY: "ماليزي (Malaysian)",
+        natOT: "أخرى (Other)",
+        lblCenter: "رقم المركز *",
+        phCenter: "مثال: 105",
+        lblGroup: "رقم الفوج *",
+        phGroup: "مثال: 12",
+        lblGen: "الجنس *",
+        genM: "ذكر (Male)",
+        genF: "أنثى (Female)",
+        lblAge: "الفئة العمرية *",
+        agePh: "اختر الفئة العمرية...",
+        age70: "70 فما فوق",
+        btnStart: "بدء تقييم المرحلة",
+        rateTitle: "تقييم معايير المرحلة",
+        rateSub: "1 = غير راضٍ إطلاقاً (أحمر) | 5 = راضٍ تماماً (أخضر)",
+        btnBack: "السابق",
+        btnNext: "التالي: الانطباع العام",
+        lblOver: "ما مدى رضاك العام عن الخدمات في هذه المرحلة؟ *",
+        subOver: "اختر درجة رضاك العام من 1 إلى 5",
+        lblHelp: "تحتاج مساعدة خاصة؟*",
+        subHelp: "اختيارك (نعم) يرسل تنبيهاً فورياً للمشرف الميداني لخدمتك.",
+        helpYes: "نعم",
+        helpNo: "لا",
+        lblNotes: "ملاحظات أو مقترحات إضافية (اختياري)",
+        phNotes: "اكتب أي ملاحظة أو تفاصيل إضافية هنا...",
+        btnSubmit: "إرسال التقييم",
+        btnSaving: "جارٍ الحفظ...",
+        thankTitle: "شكراً لمشاركتكم، تقبل الله طاعتكم!",
+        thankSub: "تم تسجيل تقييمكم بنجاح في منظومة نزلي. يمكنك الآن إغلاق هذه الصفحة.",
+        sumStage: "المرحلة:",
+        sumStatus: "حالة الحفظ:",
+        sumOk: "تم الحفظ بنجاح ✓",
+        closedTxt: "تم إكمال التقييم بنجاح ولا يمكن الإرسال مرة أخرى",
+        err1: "يرجى إدخال رقم المركز ورقم الفوج واختيار الفئة العمرية للمتابعة.",
+        err2: "يرجى تقييم جميع الأسئلة قبل الانتقال للخطوة التالية.",
+        err3: "يرجى اختيار درجة الرضا العام عن المرحلة."
+      },
+      en: {
+        subHeader: "Pilgrim Experience & Satisfaction System",
+        stageBadge: "STAGE",
+        autoDetect: "Auto-detected via QR Code",
+        qUnit: "Questions",
+        p1: "Step 1 of 2: Language & Basic Info",
+        p2: "Step 2 of 2: Stage Criteria Rating",
+        p3: "Step 3 of 2: Overall Impression & Support",
+        p4: "Evaluation Submitted Successfully",
+        basicInfo: "Basic Information",
+        lblDate: "Date *",
+        dateLock: "Locked",
+        lblStage: "Hajj Stage *",
+        stageLock: "Locked",
+        lblNat: "Nationality *",
+        natMY: "Malaysian",
+        natOT: "Other",
+        lblCenter: "Center Number *",
+        phCenter: "e.g. 105",
+        lblGroup: "Group Number *",
+        phGroup: "e.g. 12",
+        lblGen: "Gender *",
+        genM: "Male",
+        genF: "Female",
+        lblAge: "Age Group *",
+        agePh: "Select Age Group...",
+        age70: "70 and above",
+        btnStart: "Start Stage Evaluation",
+        rateTitle: "Rate Stage Criteria",
+        rateSub: "1 = Very Dissatisfied (Red) | 5 = Very Satisfied (Green)",
+        btnBack: "Back",
+        btnNext: "Next: Overall Impression",
+        lblOver: "How satisfied are you overall with this stage? *",
+        subOver: "Select your overall rating from 1 to 5",
+        lblHelp: "Need special assistance?",
+        subHelp: "Selecting (Yes) will immediately alert our field supervisor.",
+        helpYes: "Yes",
+        helpNo: "No",
+        lblNotes: "Additional Notes or Suggestions (Optional)",
+        phNotes: "Share any comments or details here...",
+        btnSubmit: "Submit Evaluation",
+        btnSaving: "Saving...",
+        thankTitle: "Thank You! May Allah Accept Your Hajj",
+        thankSub: "Your feedback has been recorded in Nozoly CX. You may now close this page.",
+        sumStage: "Stage:",
+        sumStatus: "Status:",
+        sumOk: "Saved Successfully ✓",
+        closedTxt: "Evaluation completed — duplicate submissions are disabled",
+        err1: "Please enter Center Number, Group Number, and select Age Group.",
+        err2: "Please rate all questions before proceeding.",
+        err3: "Please select your overall satisfaction rating."
+      },
+      ms: {
+        subHeader: "Sistem Kajian Kepuasan Jemaah Haji",
+        stageBadge: "TAHAP",
+        autoDetect: "Dikesan secara automatik melalui Kod QR",
+        qUnit: "Soalan",
+        p1: "Langkah 1 daripada 2: Bahasa & Maklumat Asas",
+        p2: "Langkah 2 daripada 2: Penilaian Kriteria Peringkat",
+        p3: "Langkah 3 daripada 2: Kepuasan Umum & Bantuan",
+        p4: "Maklum Balas Berjaya Dihantar",
+        basicInfo: "Maklumat Asas",
+        lblDate: "Tarikh *",
+        dateLock: "Automatik",
+        lblStage: "Peringkat Haji *",
+        stageLock: "Dikunci",
+        lblNat: "Kewarganegaraan *",
+        natMY: "Warganegara Malaysia",
+        natOT: "Lain-lain",
+        lblCenter: "Nombor Pusat *",
+        phCenter: "Contoh: 105",
+        lblGroup: "Nombor Kumpulan *",
+        phGroup: "Contoh: 12",
+        lblGen: "Jantina *",
+        genM: "Lelaki",
+        genF: "Perempuan",
+        lblAge: "Kumpulan Umur *",
+        agePh: "Pilih Kumpulan Umur...",
+        age70: "70 tahun ke atas",
+        btnStart: "Mulakan Penilaian",
+        rateTitle: "Penilaian Kriteria Peringkat",
+        rateSub: "1 = Sangat Tidak Puas Hati (Merah) | 5 = Sangat Puas Hati (Hijau)",
+        btnBack: "Kembali",
+        btnNext: "Seterusnya: Kepuasan Umum",
+        lblOver: "Apakah tahap kepuasan keseluruhan anda bagi peringkat ini? *",
+        subOver: "Pilih tahap kepuasan anda dari 1 hingga 5",
+        lblHelp: "Perlukan bantuan khas?",
+        subHelp: "Memilih (Ya) akan memaklumkan penyelia lapangan serta-merta.",
+        helpYes: "Ya",
+        helpNo: "Tidak",
+        lblNotes: "Catatan atau Cadangan Tambahan (Pilihan)",
+        phNotes: "Tulis sebarang ulasan atau cadangan di sini...",
+        btnSubmit: "Hantar Penilaian",
+        btnSaving: "Sedang menyimpan...",
+        thankTitle: "Terima Kasih! Semoga Mendapat Haji Mabrur",
+        thankSub: "Penilaian anda telah direkodkan dalam sistem Nozoly CX. Anda boleh menutup halaman ini.",
+        sumStage: "Peringkat:",
+        sumStatus: "Status:",
+        sumOk: "Berjaya Disimpan ✓",
+        closedTxt: "Penilaian telah selesai — penghantaran semula tidak dibenarkan",
+        err1: "Sila masukkan Nombor Pusat, Nombor Kumpulan, dan pilih Kumpulan Umur.",
+        err2: "Sila jawab kesemua soalan penilaian sebelum meneruskan.",
+        err3: "Sila pilih tahap kepuasan keseluruhan anda."
+      }
+    };
+
+    var STAGES_DATA = {
+      1: {
+        name: { ar: "مرحلة 1: قبل السفر والاستعداد", en: "Stage 1: Pre-travel & Preparation", ms: "Peringkat 1: Sebelum Perjalanan & Persediaan" },
+        questions: [
+          { ar: "كانت تعليمات السفر واضحة", en: "The travel instructions were clear.", ms: "Arahan perjalanan itu jelas." },
+          { ar: "عرفت برنامج الرحلة", en: "I knew the trip itinerary", ms: "Saya tahu jadual perjalanan" },
+          { ar: "عرفت المحسن الخاص بي", en: "I was introduced to my Mohsen coordinator", ms: "Saya mengenali wakil petugas Mohsen saya" },
+          { ar: "وصلت الرسائل باللغة الماليزية", en: "The messages arrived in Malay.", ms: "Mesej-mesej itu tiba dalam bahasa Melayu." },
+          { ar: "عرفت ماذا أحمل معي", en: "I knew what I was carrying with me", ms: "Saya tahu apa yang saya bawa bersama saya" },
+          { ar: "عرفت طريقة طلب المساعدة", en: "I knew how to ask for help", ms: "Saya tahu bagaimana untuk meminta bantuan" },
+          { ar: "شعرت بالطمأنينة قبل السفر", en: "I felt reassured before traveling", ms: "Saya berasa tenang sebelum melancong" },
+          { ar: "التعليمات الصحية واضحة", en: "The health instructions are clear.", ms: "Arahan kesihatan adalah jelas." },
+          { ar: "فهمت المناسك الأساسية", en: "I understood the basic rituals", ms: "Saya faham ritual asas" },
+          { ar: "عرفت الوقت المحدد للتجمع", en: "I knew the scheduled time for the gathering", ms: "Saya tahu masa yang dijadualkan untuk perhimpunan itu" },
+          { ar: "بيانات السكن واضحة", en: "The housing data is clear.", ms: "Data perumahan adalah jelas." },
+          { ar: "بيانات النقل واضحة", en: "The transport data is clear", ms: "Data pengangkutan adalah jelas" },
+          { ar: "كان التواصل والتجاوب معي سريع", en: "The communication and response to me was quick.", ms: "Komunikasi dan maklum balas kepada saya adalah pantas." },
+          { ar: "احتجت شرحا أكثر", en: "I needed more explanation", ms: "Saya memerlukan lebih banyak penjelasan" }
+        ]
+      },
+      2: {
+        name: { ar: "مرحلة 2: الوصول والاستقبال", en: "Stage 2: Arrival & Reception", ms: "Peringkat 2: Ketibaan & Sambutan" },
+        questions: [
+          { ar: "وجدت من يستقبلني", en: "I found someone to welcome me", ms: "Saya telah menemui seseorang yang menyambut saya" },
+          { ar: "زمن الانتظار مقبول", en: "The waiting time is acceptable.", ms: "Masa menunggu boleh diterima." },
+          { ar: "وصلت أمتعتي بسهولة", en: "My luggage arrived easily", ms: "Bagasi saya sampai dengan mudah" },
+          { ar: "وجدت ماء أو ضيافة", en: "I found water or hospitality", ms: "Saya menemui air atau layanan mesra" },
+          { ar: "ساعدني الفريق عند الحاجة", en: "The team helped me when needed", ms: "Pasukan itu membantu saya apabila diperlukan" },
+          { ar: "كان الفرز للحافلات واضحا", en: "The sorting of buses was clear", ms: "Pengisihan bas adalah jelas" },
+          { ar: "كان التعامل محترما", en: "The treatment was respectful.", ms: "Layanan itu penuh hormat." },
+          { ar: "كان فريق الاستقبال ظاهرا", en: "The reception team was visible", ms: "Pasukan penerimaan tetamu kelihatan" },
+          { ar: "كانت الإجراءات سهلة", en: "The procedures were easy.", ms: "Prosedurnya mudah." },
+          { ar: "ما مدى رضاك عن خدمة الاستقبال في المطار", en: "How satisfied are you with the airport pick-up service?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan pengambilan di lapangan terbang?" }
+        ]
+      },
+      3: {
+        name: { ar: "مرحلة 3: النقل الى السكن", en: "Stage 3: Transport to Accommodation", ms: "Peringkat 3: Pengangkutan ke Penginapan" },
+        questions: [
+          { ar: "كانت الحافلة مريحة", en: "The bus was comfortable", ms: "Bas itu selesa" },
+          { ar: "كان التكييف مناسبا", en: "The air conditioning was adequate.", ms: "Penghawa dingin adalah mencukupi." },
+          { ar: "شرح محسن الطريق بوضوح", en: "The Mohsen guide explained the route clearly", ms: "Petugas Mohsen menerangkan laluan dengan jelas" },
+          { ar: "توفر ماء في الرحلة", en: "Water is available on the trip", ms: "Air disediakan semasa perjalanan" },
+          { ar: "كان السائق ملتزما بقيادة آمنة", en: "The driver was committed to safe driving.", ms: "Pemandu itu komited untuk memandu dengan selamat." },
+          { ar: "كانت الحافلة نظيفة", en: "The bus was clean", ms: "Bas itu bersih" },
+          { ar: "ما مدى رضاك عن خدمات النقل", en: "How satisfied are you with the transportation services?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan pengangkutan?" }
+        ]
+      },
+      4: {
+        name: { ar: "مرحلة 4: السكن والتسكين", en: "Stage 4: Accommodation & Housing", ms: "Peringkat 4: Penginapan & Penempatan" },
+        questions: [
+          { ar: "تم تسكيني بسهولة", en: "I was easily accommodated", ms: "Saya mudah dilayan" },
+          { ar: "كانت الغرفة نظيفة ومرتبة", en: "The room was clean and tidy.", ms: "Bilik itu bersih dan kemas." },
+          { ar: "كان المكان مريحا", en: "The place was comfortable", ms: "Tempat itu selesa" },
+          { ar: "دورات المياه مناسبة", en: "Suitable restrooms", ms: "Tandas yang sesuai" },
+          { ar: "التكييف / التهوية مناسبة", en: "Air conditioning/ventilation is suitable", ms: "Penghawa dingin/pengudaraan sesuai" },
+          { ar: "عرفت مواعيد الوجبات", en: "I knew the meal times", ms: "Saya tahu waktu makan" },
+          { ar: "عرفت نقطة التجمع", en: "The meeting point was known", ms: "Titik pertemuan itu diketahui" },
+          { ar: "كان فريق السكن متواجدا", en: "The accommodation team was present.", ms: "Pasukan penginapan hadir." },
+          { ar: "كان التعامل جيدا", en: "The service was good.", ms: "Perkhidmatannya bagus." },
+          { ar: "تم مراعاة كبار السن", en: "The elderly were taken into consideration.", ms: "Warga emas telah diambil kira." },
+          { ar: "كانت الخدمات قريبة", en: "The services were nearby", ms: "Perkhidmatan tersebut berdekatan" },
+          { ar: "كان السكن آمنا", en: "The accommodation was safe", ms: "Penginapan itu selamat" },
+          { ar: "عرفت طريقة الإبلاغ والتواصل في حالة الطوارئ", en: "I learned how to report and communicate in case of an emergency.", ms: "Saya belajar cara melaporkan dan berkomunikasi sekiranya berlaku kecemasan." },
+          { ar: "وجدت رعاية صحية ملائمة عند الحاجة", en: "I found appropriate healthcare when needed", ms: "Saya menemui penjagaan kesihatan yang sesuai apabila diperlukan" },
+          { ar: "ما مدى رضاك عن خدمات الإسكان", en: "How satisfied are you with the housing services?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan perumahan?" }
+        ]
+      },
+      5: {
+        name: { ar: "مرحلة 5: الحرم والطواف والسعي", en: "Stage 5: Holy Mosque, Tawaf & Sai", ms: "Peringkat 5: Masjidil Haram, Tawaf & Sai" },
+        questions: [
+          { ar: "الذهاب للحرم منظما", en: "Going to the Haram in an organized manner", ms: "Pergi ke Masjidil Haram secara tersusun" },
+          { ar: "عرفت نقطة التجمع", en: "The meeting point was known", ms: "Titik pertemuan itu diketahui" },
+          { ar: "كان محسن قريبا للإرشاد والتوجيه", en: "Mohsen team was accessible for guidance", ms: "Petugas Mohsen sentiasa ada untuk bimbingan" },
+          { ar: "عرفت طريق العودة", en: "The return route to the accommodation was clear", ms: "Laluan pulang diketahui dengan jelas" },
+          { ar: "الوقت المحدد للرحلة مناسبا", en: "The timing of the trip is suitable", ms: "Masa perjalanan adalah sesuai" },
+          { ar: "ما مدى رضاك عن خدمات الطواف والسعي", en: "How satisfied are you with the Tawaf and Sai services?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan Tawaf dan Sai?" }
+        ]
+      },
+      6: {
+        name: { ar: "مرحلة 6: يوم التروية", en: "Stage 6: Day of Tarwiyah - Mina", ms: "Peringkat 6: Hari Tarwiyah - Mina" },
+        questions: [
+          { ar: "النقل الى منى منظم", en: "Transportation to Mina is organized", ms: "Pengangkutan ke Mina telah diatur" },
+          { ar: "موقع الخيمة سهل الوصول", en: "The tent location is easily accessible", ms: "Lokasi khemah mudah diakses" },
+          { ar: "الخيمة مريحة", en: "The tent is comfortable", ms: "Khemah itu selesa" },
+          { ar: "الخيمة نظيفة", en: "The tent is clean", ms: "Khemah itu bersih" },
+          { ar: "دورات المياه نظيفة ومناسبة", en: "The restrooms are clean and suitable.", ms: "Tandas-tandas bersih dan sesuai." },
+          { ar: "المياه متوفرة", en: "Water is available", ms: "Air tersedia" },
+          { ar: "الوجبات مناسبة", en: "The meals are suitable", ms: "Hidangan tersebut sesuai" },
+          { ar: "وصلت الوجبات في الوقت المحدد", en: "The meals arrived on time.", ms: "Makanan tiba tepat pada waktunya." },
+          { ar: "السناكات متوفرة", en: "Snacks are available", ms: "Snek disediakan" },
+          { ar: "مسؤول الخيمة متواجد", en: "The tent manager is present.", ms: "Pengurus khemah hadir." },
+          { ar: "عرفت برنامج اليوم التالي", en: "I knew the program for the next day", ms: "Saya tahu program untuk keesokan harinya" },
+          { ar: "المكان يحتوي التسهيلات التي تحتاجها", en: "The place has the facilities you need.", ms: "Tempat itu mempunyai kemudahan yang anda perlukan." },
+          { ar: "جودة التهوية في المخيم", en: "Ventilation quality in the camp", ms: "Kualiti pengudaraan di kem" },
+          { ar: "التنقل بين المخيمات سهل وواضح", en: "Moving between camps is easy and straightforward.", ms: "Bergerak antara kem adalah mudah dan ringkas." },
+          { ar: "وجدت رعاية صحية ملائمة عند الحاجة لها", en: "I found appropriate healthcare when I needed it", ms: "Saya menemui penjagaan kesihatan yang sesuai apabila saya memerlukannya" },
+          { ar: "ما مدى رضاك عن الخدمات المقدمة في يوم التروية", en: "How satisfied are you with the services provided on the Day of Tarwiyah?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan yang disediakan pada Hari Tarwiyah?" }
+        ]
+      },
+      7: {
+        name: { ar: "مرحلة 7: عرفة", en: "Stage 7: Day of Arafah", ms: "Peringkat 7: Hari Wukuf di Arafah" },
+        questions: [
+          { ar: "النقل الى عرفة منظم", en: "Transportation to Arafat is organized.", ms: "Pengangkutan ke Arafat telah diatur." },
+          { ar: "موقع المخيم واضح", en: "The camp location is clear", ms: "Lokasi kem itu jelas" },
+          { ar: "المكان مهيأ للعبادة", en: "The place is prepared for worship.", ms: "Tempat itu disediakan untuk ibadah." },
+          { ar: "المياه متوفرة", en: "Water is available", ms: "Air tersedia" },
+          { ar: "التهوية مناسبة", en: "Ventilation is suitable", ms: "Pengudaraan adalah sesuai" },
+          { ar: "الوجبات مناسبة", en: "The meals are suitable", ms: "Hidangan tersebut sesuai" },
+          { ar: "وصلت الوجبات في الوقت المحدد", en: "The meals arrived on time.", ms: "Makanan tiba tepat pada waktunya." },
+          { ar: "دورات المياه نظيفة", en: "The restrooms are clean.", ms: "Tandas-tandasnya bersih." },
+          { ar: "وجدت رعاية صحية ملائمة عند الحاجة", en: "I found appropriate healthcare when needed", ms: "Saya menemui penjagaan kesihatan yang sesuai apabila diperlukan" },
+          { ar: "المحسن متواجد للخدمة", en: "Mohsen team was available to assist", ms: "Petugas Mohsen sentiasa bersedia berkhidmat" },
+          { ar: "تعليمات النفرة من عرفات واضحة", en: "Instructions for departing from Arafat are clear.", ms: "Arahan untuk bertolak dari Arafah adalah jelas." },
+          { ar: "مخيم عرفات يحوي التسهيلات والاحتياجات اللازمة", en: "Arafat camp contains the necessary facilities and supplies", ms: "Kem Arafat mengandungi kemudahan dan bekalan yang diperlukan" },
+          { ar: "تم دعم كبار السن وذوي الاحتياجات الخاصة", en: "Support was provided to the elderly and people with special needs.", ms: "Sokongan telah diberikan kepada warga emas dan orang berkeperluan khas." },
+          { ar: "التنقل بين المخيمات سهل وواضح", en: "Moving between camps is easy and straightforward.", ms: "Bergerak antara kem adalah mudah dan ringkas." },
+          { ar: "ما مدى رضاك عن الخدمات المقدمة في مشعر عرفات", en: "How satisfied are you with the services provided in Arafat?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan yang disediakan di Arafat?" }
+        ]
+      },
+      8: {
+        name: { ar: "مرحلة 8: المبيت بمزدلفة", en: "Stage 8: Stay at Muzdalifah", ms: "Peringkat 8: Mabit di Muzdalifah" },
+        questions: [
+          { ar: "الخروج من عرفة منظما", en: "Exiting Arafat in an organized manner", ms: "Keluar dari Arafat dengan cara yang teratur" },
+          { ar: "الوصول لمزدلفة واضحا", en: "Access to Muzdalifah is clear", ms: "Akses ke Muzdalifah adalah lancar" },
+          { ar: "عرفت مكان مجموعتي", en: "I knew where my group was", ms: "Saya tahu di mana kumpulan saya berada" },
+          { ar: "المكان مهيأ للجلوس والمبيت", en: "The place is suitable for sitting and sleeping.", ms: "Tempatnya sesuai untuk duduk dan tidur." },
+          { ar: "مياه الشرب متوفرة", en: "Drinking water is available", ms: "Air minuman disediakan" },
+          { ar: "وجدت مكانا ملائما للراحة", en: "I found a suitable place to rest", ms: "Saya telah menemui tempat yang sesuai untuk berehat" },
+          { ar: "دورات المياه مناسبة", en: "Suitable restrooms", ms: "Tandas yang sesuai" },
+          { ar: "المحسن متواجد للخدمة", en: "Mohsen team is available to serve", ms: "Petugas Mohsen sedia berkhidmat" },
+          { ar: "تعليمات التحرك لمنى واضحة", en: "Movement instructions to Mina were clear", ms: "Arahan pergerakan ke Mina adalah jelas" },
+          { ar: "تم دعم كبار السن", en: "The elderly were supported", ms: "Warga emas telah disokong" },
+          { ar: "التواصل مع فريق الخدمة", en: "Contact the service team", ms: "Hubungi pasukan perkhidmatan" },
+          { ar: "التغذية مرضية", en: "Satisfactory nutrition", ms: "Pemakanan yang memuaskan" },
+          { ar: "الوجبات متوفرة ومناسبة", en: "Meals are available and suitable", ms: "Makanan disediakan dan sesuai" },
+          { ar: "وجدت رعاية صحية ملائمة عند الحاجة", en: "I found appropriate healthcare when needed", ms: "Saya menemui penjagaan kesihatan yang sesuai apabila diperlukan" },
+          { ar: "ما مدى رضاك عن جودة الخدمات المقدمة المبيت في مزدلفة", en: "How satisfied are you with the quality of services provided during your stay in Muzdalifah?", ms: "Sejauh manakah anda berpuas hati dengan kualiti perkhidmatan sepanjang penginapan anda di Muzdalifah?" }
+        ]
+      },
+      9: {
+        name: { ar: "مرحلة 9: يوم النحر", en: "Stage 9: Day of Sacrifice - Eid Al-Adha", ms: "Peringkat 9: Hari Nahar - Aidiladha" },
+        questions: [
+          { ar: "عرفت الوقت المحدد لرمي جمرة العقبة", en: "The designated schedule for Jamrat Al-Aqabah was clearly communicated", ms: "Jadual waktu melontar Jamrah Al-Aqabah dimaklumkan dengan jelas" },
+          { ar: "التفويج للجمرات آمن", en: "The movement of people to the Jamarat is safe.", ms: "Pergerakan orang ramai ke Jamrah adalah selamat." },
+          { ar: "رمي جمرة العقبة ميسر", en: "The stoning ritual at Jamrat Al-Aqabah was smooth and well-managed", ms: "Ibadah melontar Jamrah Al-Aqabah berjalan lancar dan teratur" },
+          { ar: "فهمت ترتيب أعمال يوم النحر", en: "I understood the order of the rituals on the Day of Sacrifice", ms: "Saya faham susunan ritual pada Hari Kurban" },
+          { ar: "عرفت ما يخص الهدي", en: "I was informed about the Dam and Hadyu details", ms: "Saya maklum mengenai urusan ibadah Dam dan Hadyu" },
+          { ar: "عرفت مكان الحلق أو التقصير", en: "I knew a place for shaving or trimming", ms: "Saya tahu tempat untuk bercukur atau menggunting" },
+          { ar: "الحلق / التقصير ميسر", en: "Shaving or trimming was easy", ms: "Bercukur atau memendekkan rambut adalah mudah" },
+          { ar: "ضيافة العيد مناسبة", en: "Eid hospitality was suitable", ms: "Layanan mesra pada hari raya adalah sesuai" },
+          { ar: "الوجبات مناسبة يوم العيد", en: "The meals provided on Eid Al-Adha were satisfactory", ms: "Hidangan makanan pada Hari Raya Aidiladha memuaskan" },
+          { ar: "المحسن متواجد للخدمة", en: "Mohsen team was available to assist", ms: "Petugas Mohsen sentiasa bersedia berkhidmat" },
+          { ar: "تم دعم كبار السن وذوي الاحتياجات الخاصة", en: "Support was provided to the elderly and people with special needs.", ms: "Sokongan telah diberikan kepada warga emas dan orang berkeperluan khas." },
+          { ar: "النقل في هذا اليوم مريح وميسر", en: "Transportation today is comfortable and convenient", ms: "Pengangkutan hari ini selesa dan mudah" },
+          { ar: "توفير الرعاية الصحية", en: "Providing healthcare", ms: "Menyediakan penjagaan kesihatan" },
+          { ar: "ما مدى رضاك عن خدمات يوم العيد", en: "How satisfied are you with the services on Eid day?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan pada hari raya?" }
+        ]
+      },
+      10: {
+        name: { ar: "مرحلة 10: طواف الإفاضة وسعي الحج", en: "Stage 10: Tawaf Al-Ifadah & Sai", ms: "Peringkat 10: Tawaf Ifadhah & Sai Haji" },
+        questions: [
+          { ar: "عرفت موعد طواف الإفاضة", en: "I knew the date of Tawaf Al-Ifadah", ms: "Saya tahu tarikh Tawaf Al-Ifadah" },
+          { ar: "النقل للحرم منظم", en: "Transportation to the Holy Mosque is organized", ms: "Pengangkutan ke Masjidil Haram telah diatur" },
+          { ar: "عرفت نقطة الرجوع", en: "The meeting point for return was clearly known", ms: "Lokasi berkumpul untuk pulang diketahui dengan jelas" },
+          { ar: "المحسن قريب ومتواجد", en: "Mohsen staff was present and accessible", ms: "Petugas Mohsen mudah ditemui dan sentiasa ada" },
+          { ar: "تم دعم كبار السن وذوي الاحتياجات الخاصة", en: "Support was provided to the elderly and people with special needs.", ms: "Sokongan telah diberikan kepada warga emas dan orang berkeperluan khas." },
+          { ar: "العربات متاحة عند الحاجة", en: "Wheelchairs and mobility carts were readily available when needed", ms: "Kerusi roda disediakan apabila diperlukan" },
+          { ar: "الوقت المحدد للعودة مناسب", en: "The specified return time is suitable", ms: "Masa pulangan yang ditetapkan adalah sesuai" },
+          { ar: "ما مدى رضاك عن خدمات طواف الإفاضة وسعي الحج", en: "How satisfied are you with Tawaf Al-Ifadah and Sai Hajj services?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan Tawaf Al-Ifadah dan Sai Haji?" }
+        ]
+      },
+      11: {
+        name: { ar: "مرحلة 11: أيام التشريق والجمرات", en: "Stage 11: Days of Tashreeq & Jamarat", ms: "Peringkat 11: Hari-hari Tasyrik & Jamrah" },
+        questions: [
+          { ar: "عرفت مواعيد الرمي", en: "I knew the throwing times", ms: "Saya tahu masa lontaran" },
+          { ar: "التفويج للجمرات منظم", en: "The movement of people to the Jamarat is organized.", ms: "Pergerakan orang ramai ke Jamrah telah diatur." },
+          { ar: "العودة للمخيم سهل", en: "Returning to camp is easy", ms: "Kembali ke kem adalah mudah" },
+          { ar: "المياه متوفرة", en: "Water is available", ms: "Air tersedia" },
+          { ar: "الوجبات مناسبة", en: "The meals are suitable", ms: "Hidangan tersebut sesuai" },
+          { ar: "السناكات متوفرة ومناسبة", en: "Snacks are available and suitable", ms: "Snek disediakan dan sesuai" },
+          { ar: "دورات المياه مناسبة", en: "Suitable restrooms", ms: "Tandas yang sesuai" },
+          { ar: "المحسن متواجد للخدمة", en: "Mohsen team was available to assist", ms: "Petugas Mohsen sentiasa bersedia berkhidmat" },
+          { ar: "تم دعم كبار السن وذوي الاحتياجات الخاصة", en: "Support was provided to the elderly and people with special needs.", ms: "Sokongan telah diberikan kepada warga emas dan orang berkeperluan khas." },
+          { ar: "عرفت خيار التعجل أو التأخر", en: "The options for early or extended stay in Mina were clear", ms: "Pilihan untuk keluar awal atau melengkapkan hari di Mina adalah jelas" },
+          { ar: "دورات المياه نظيفة", en: "The restrooms are clean.", ms: "Tandas-tandasnya bersih." },
+          { ar: "ما مدى رضاك عن الخدمات المقدمة في مخيم منى أيام التشريق", en: "How satisfied are you with the services at Mina camp during Tashreeq?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan di kem Mina semasa hari Tasyrik?" }
+        ]
+      },
+      12: {
+        name: { ar: "مرحلة 12: طواف الوداع", en: "Stage 12: Tawaf Al-Wada", ms: "Peringkat 12: Tawaf Wada" },
+        questions: [
+          { ar: "عرفت موعد طواف الوداع", en: "The scheduled time for Tawaf Al-Wada was clearly informed", ms: "Jadual pelaksanaan Tawaf Wada dimaklumkan dengan jelas" },
+          { ar: "الذهاب للحرم منظم", en: "Going to the Haram is organized", ms: "Pergi ke Masjidil Haram adalah teratur" },
+          { ar: "طواف الوداع ميسر", en: "Performing Tawaf Al-Wada was smooth and well-facilitated", ms: "Pelaksanaan ibadah Tawaf Wada berjalan lancar dan dipermudahkan" },
+          { ar: "عرفت نقطة الرجوع", en: "The meeting point for return was clearly known", ms: "Lokasi berkumpul untuk pulang diketahui dengan jelas" },
+          { ar: "حصلت على المساعدة اللازمة في الطواف عند الحاجة", en: "I received the necessary assistance during Tawaf when needed.", ms: "Saya menerima bantuan yang diperlukan semasa tawaf apabila diperlukan." },
+          { ar: "ما مدى رضاك عن خدمات طواف الوداع", en: "How satisfied are you with the Farewell Tawaf services?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan Tawaf Wada?" }
+        ]
+      },
+      13: {
+        name: { ar: "مرحلة 13: المغادرة", en: "Stage 13: Departure & Return", ms: "Peringkat 13: Perlepasan Pulang & Penutup" },
+        questions: [
+          { ar: "خطة تحضير الأمتعة واضحة", en: "The luggage packing plan is clear.", ms: "Pelan pembungkusan bagasi adalah jelas." },
+          { ar: "النقل للمطار منظم", en: "Airport transfers are organized.", ms: "Perkhidmatan pemindahan lapangan terbang disediakan." },
+          { ar: "الوقت المحدد للانتظار مناسب", en: "The specified waiting time is appropriate.", ms: "Masa menunggu yang ditetapkan adalah sesuai." },
+          { ar: "فريق المغادرة متواجد", en: "The departure team is present.", ms: "Pasukan berlepas hadir." },
+          { ar: "تعامل العاملين مرضي", en: "The staff treated me well", ms: "Staf melayan saya dengan baik" },
+          { ar: "تم توفير الدعم والرعاية لكبار السن وذوي الاحتياجات الخاصة", en: "Support and care were provided to the elderly and people with special needs.", ms: "Sokongan dan penjagaan telah diberikan kepada warga emas dan orang berkeperluan khas." },
+          { ar: "تم توفير الرعاية الطبية اللازمة عند الحاجة", en: "Necessary medical care was provided when needed.", ms: "Penjagaan perubatan yang diperlukan telah diberikan apabila diperlukan." },
+          { ar: "ما مدى رضاك عن خدمات المغادرة", en: "How satisfied are you with the departure services?", ms: "Sejauh manakah anda berpuas hati dengan perkhidmatan perlepasan?" }
+        ]
+      }
+    };
+
+    function getLangKey() {
+      if (state.lang === "English") return "en";
+      if (state.lang === "Bahasa Melayu") return "ms";
+      return "ar";
+    }
+
+    function applyUrlSettings(stParam, lockParam, adminParam) {
+      var st = parseInt(stParam, 10);
+      if (st >= 1 && st <= 13) state.stageNum = st;
+      state.isAdmin = (adminParam === "1" || adminParam === "true");
+      state.isLocked = (lockParam === "1" || lockParam === "true") && !state.isAdmin;
+
+      var dateInput = document.getElementById("submissionDateInput");
+      if (state.isAdmin) {
+        dateInput.disabled = false;
+        dateInput.readOnly = false;
+        dateInput.className = "w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-800 bg-white focus:outline-none focus:border-[#1A4B82]";
+        document.getElementById("dateLockBadge").classList.add("hidden");
+      }
+
+      if (state.isLocked) {
+        document.getElementById("adminHeaderTools").classList.add("hidden");
+        document.getElementById("bannerQrBtn").classList.add("hidden");
+        document.getElementById("stageLockBadge").classList.remove("hidden");
+        var stSel = document.getElementById("stageSelectInput");
+        stSel.disabled = true;
+        stSel.className = "w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold text-slate-600 bg-slate-100 cursor-not-allowed";
+      }
+
+      applyFullTranslation();
+      checkAlreadySubmitted();
+    }
+
+    function checkAlreadySubmitted() {
+      if (state.isAdmin) return;
+      var today = document.getElementById("submissionDateInput").value;
+      var key = "nozoly_done_" + state.stageNum + "_" + today;
+      if (localStorage.getItem(key) === "1") {
+        var savedLang = localStorage.getItem("nozoly_last_lang");
+        if (savedLang) {
+          state.lang = savedLang;
+          applyFullTranslation();
+        }
+        showThankYou();
+      }
+    }
+
+    function selectLanguage(lang) {
+      state.lang = lang;
+      document.getElementById("langBtn_AR").classList.toggle("active", lang === "العربية");
+      document.getElementById("langBtn_EN").classList.toggle("active", lang === "English");
+      document.getElementById("langBtn_MS").classList.toggle("active", lang === "Bahasa Melayu");
+      document.getElementById("htmlRoot").dir = (lang === "العربية") ? "rtl" : "ltr";
+      document.getElementById("htmlRoot").lang = getLangKey();
+      applyFullTranslation();
+    }
+
+    function applyFullTranslation() {
+      var k = getLangKey();
+      var t = UI_TEXT[k];
+
+      document.getElementById("subHeaderTitle").textContent = t.subHeader;
+      document.getElementById("stageBadgeLabel").textContent = t.stageBadge;
+      document.getElementById("autoDetectText").textContent = t.autoDetect;
+      document.getElementById("basicInfoHeading").textContent = t.basicInfo;
+      document.getElementById("lblDate").textContent = t.lblDate;
+      document.getElementById("dateLockText").textContent = t.dateLock;
+      document.getElementById("lblStage").textContent = t.lblStage;
+      document.getElementById("stageLockText").textContent = t.stageLock;
+      document.getElementById("lblNationality").textContent = t.lblNat;
+      document.getElementById("natText_MY").textContent = t.natMY;
+      document.getElementById("natText_OT").textContent = t.natOT;
+      document.getElementById("lblCenter").textContent = t.lblCenter;
+      document.getElementById("centerNumberInput").placeholder = t.phCenter;
+      document.getElementById("lblGroup").textContent = t.lblGroup;
+      document.getElementById("groupNumberInput").placeholder = t.phGroup;
+      document.getElementById("lblGender").textContent = t.lblGen;
+      document.getElementById("genText_M").textContent = t.genM;
+      document.getElementById("genText_F").textContent = t.genF;
+      document.getElementById("lblAge").textContent = t.lblAge;
+      document.getElementById("txtStartStage").textContent = t.btnStart;
+      document.getElementById("iconStartArrow").className = (k === "ar") ? "fa-solid fa-arrow-left text-sm" : "fa-solid fa-arrow-right text-sm";
+
+      document.getElementById("rateCriteriaTitle").textContent = t.rateTitle;
+      document.getElementById("rateCriteriaSub").textContent = t.rateSub;
+      document.getElementById("btnBackStep1").textContent = t.btnBack;
+
+      document.getElementById("lblNeedHelp").textContent = t.lblHelp;
+      document.getElementById("helpTxt_Yes").textContent = t.helpYes;
+      document.getElementById("helpTxt_No").textContent = t.helpNo;
+      document.getElementById("lblNotes").textContent = t.lblNotes;
+      document.getElementById("notesInput").placeholder = t.phNotes;
+      document.getElementById("txtSubmitBtn").textContent = t.btnSubmit;
+
+      document.getElementById("thankTitle").textContent = t.thankTitle;
+      document.getElementById("thankSub").textContent = t.thankSub;
+      document.getElementById("sumStageLbl").textContent = t.sumStage;
+      document.getElementById("sumStatusLbl").textContent = t.sumStatus;
+      document.getElementById("sumStatusVal").textContent = t.sumOk;
+      document.getElementById("closedSubmissionText").textContent = t.closedTxt;
+
+      var stSel = document.getElementById("stageSelectInput");
+      stSel.innerHTML = "";
+      for (var i = 1; i <= 13; i++) {
+        var opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = STAGES_DATA[i].name[k] + " (" + STAGES_DATA[i].questions.length + ")";
+        stSel.appendChild(opt);
+      }
+      stSel.value = String(state.stageNum);
+
+      var ageSel = document.getElementById("ageGroupSelect");
+      var prevAge = ageSel.value;
+      var ageOpts = [
+        { v: "", l: t.agePh },
+        { v: "18-29", l: "18 - 29" },
+        { v: "30-39", l: "30 - 39" },
+        { v: "40-49", l: "40 - 49" },
+        { v: "50-59", l: "50 - 59" },
+        { v: "60-69", l: "60 - 69" },
+        { v: "70+", l: t.age70 }
+      ];
+      ageSel.innerHTML = "";
+      for (var a = 0; a < ageOpts.length; a++) {
+        var o = document.createElement("option");
+        o.value = ageOpts[a].v;
+        o.textContent = ageOpts[a].l;
+        ageSel.appendChild(o);
+      }
+      ageSel.value = prevAge;
+
+      renderStageInfo();
+      updateProgress(state.step);
+      if (state.step === 2) renderQuestions();
+      renderOverallFaces();
+    }
+
+    function changeStage(val) {
+      if (state.isLocked) return;
+      state.stageNum = parseInt(val, 10) || 1;
+      var stageSel = document.querySelector('select[onchange*="changeStage"]');
+      if (stageSel) stageSel.value = String(state.stageNum);
+      state.answers = {};
+      renderStageInfo();
+    }
+
+    function renderStageInfo() {
+      var st = STAGES_DATA[state.stageNum] || STAGES_DATA[1];
+      var k = getLangKey();
+      var t = UI_TEXT[k];
+      document.getElementById("stageBadgeNum").textContent = state.stageNum;
+      document.getElementById("headerStageBadge").textContent = st.name[k].split(":")[0];
+      document.getElementById("currentStageTitle").textContent = st.name[k];
+      document.getElementById("questionsCountBadge").textContent = st.questions.length + " " + t.qUnit;
+      document.getElementById("sumStageVal").textContent = st.name[k];
+    }
+
+    function selectNationality(val) {
+      state.nationality = val;
+      document.getElementById("natBtn_MY").classList.toggle("active", val === "ماليزي");
+      document.getElementById("natBtn_OT").classList.toggle("active", val === "أخرى");
+    }
+
+    function selectGender(val) {
+      state.gender = val;
+      document.getElementById("genBtn_M").classList.toggle("active", val === "ذكر");
+      document.getElementById("genBtn_F").classList.toggle("active", val === "أنثى");
+    }
+
+    function selectAssistance(val) {
+      state.assistance = val;
+      var yesBtn = document.getElementById("helpBtn_Yes");
+      var noBtn = document.getElementById("helpBtn_No");
+      yesBtn.classList.toggle("urgent-active", val === "نعم");
+      noBtn.classList.toggle("active", val === "لا");
+      var contactBox = document.getElementById("assistContactBox");
+      if (contactBox) contactBox.style.display = (val === "نعم") ? "block" : "none";
+    }
+
+    function goToStep1() {
+      state.step = 1;
+      document.getElementById("step1Section").classList.remove("hidden");
+      document.getElementById("step2Section").classList.add("hidden");
+      updateProgress(1);
+      window.scrollTo(0, 0);
+    }
+
+    function goToStep2() {
+      var center = document.getElementById("centerNumberInput").value.trim();
+      var group = document.getElementById("groupNumberInput").value.trim();
+      var age = document.getElementById("ageGroupSelect").value;
+      var errBox = document.getElementById("step1Error");
+
+      if (!state.nationality || !state.gender || !center || !group || !age || !state.assistance) {
+        var k = getLangKey();
+        if (!state.nationality) {
+          errBox.textContent = (k === "en") ? "Please select your nationality." : (k === "ms") ? "Sila pilih warganegara anda." : "يرجى اختيار الجنسية أولاً.";
+        } else if (!state.gender) {
+          errBox.textContent = (k === "en") ? "Please select your gender." : (k === "ms") ? "Sila pilih jantina anda." : "يرجى اختيار الجنس أولاً.";
+        } else if (!state.assistance) {
+          errBox.textContent = (k === "en") ? "Please select whether you need special assistance." : (k === "ms") ? "Sila pilih sama ada anda memerlukan bantuan khas." : "يرجى الإجابة على سؤال المساعدة الخاصة أولاً.";
+        } else {
+          errBox.textContent = UI_TEXT[k].err1;
+        }
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+      state.step = 2;
+      renderQuestions();
+      document.getElementById("step1Section").classList.add("hidden");
+      document.getElementById("step2Section").classList.remove("hidden");
+      updateProgress(2);
+      window.scrollTo(0, 0);
+    }
+
+    function renderQuestions() {
+      var st = STAGES_DATA[state.stageNum] || STAGES_DATA[1];
+      var k = getLangKey();
+      var container = document.getElementById("questionsContainer");
+      var html = "";
+
+      for (var i = 0; i < st.questions.length; i++) {
+        var q = st.questions[i];
+        var qNum = i + 1;
+        var selectedScore = state.answers[qNum] || 0;
+        var selFace = selectedScore ? FACES[selectedScore - 1] : null;
+
+        var facesHtml = "";
+        for (var fIdx = 0; fIdx < FACES.length; fIdx++) {
+          var f = FACES[fIdx];
+          var isAct = (selectedScore === f.score) ? "active" : "";
+          facesHtml += '<button type="button" onclick="rateQuestion(' + qNum + ',' + f.score + ')" ' +
+            'class="face-btn face-' + f.score + ' ' + isAct + ' py-2.5 px-1 rounded-2xl flex flex-col items-center justify-center gap-1">' +
+            '<i class="fa-solid ' + f.icon + ' text-xl sm:text-2xl ' + f.color + '"></i>' +
+            '<span class="text-sm font-black">' + f.score + '</span>' +
+            '<span class="text-[10px] text-slate-500 font-bold leading-tight text-center">' + f[k] + '</span>' +
+            '</button>';
+        }
+
+        var badgeCls = selFace ? selFace.badgeBg : "bg-[#EBF2FA] text-[#1A4B82]";
+        var cardCls = selectedScore ? "card-box answered p-4 sm:p-5 space-y-3" : "card-box p-4 sm:p-5 space-y-3";
+        var sideIcon = selFace ? '<i class="fa-solid ' + selFace.icon + ' ' + selFace.color + ' text-lg shrink-0"></i>' : '';
+
+        html += '<div id="qCard_' + qNum + '" class="' + cardCls + '">' +
+          '<div class="flex items-start justify-between gap-2">' +
+            '<div class="flex items-start gap-2.5 font-bold text-sm sm:text-base text-slate-800">' +
+              '<span class="w-7 h-7 shrink-0 rounded-lg ' + badgeCls + ' flex items-center justify-center text-xs font-extrabold transition">' + qNum + '</span>' +
+              '<span>' + q[k] + '</span>' +
+            '</div>' +
+            sideIcon +
+          '</div>' +
+          '<div class="grid grid-cols-5 gap-2" dir="ltr">' + facesHtml + '</div>' +
+        '</div>';
+      }
+
+      container.innerHTML = html;
+      updateAnsweredCount();
+    }
+
+    function rateQuestion(qNum, score) {
+      state.answers[qNum] = score;
+      document.getElementById("step2Error").classList.add("hidden");
+      renderQuestions();
+      setTimeout(function() {
+        var nextCard = document.getElementById("qCard_" + (qNum + 1)) || document.getElementById("notesInput") || document.getElementById("btnSubmitFinal");
+        if (nextCard) {
+          nextCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 180);
+    }
+
+    function updateAnsweredCount() {
+      var total = (STAGES_DATA[state.stageNum] || STAGES_DATA[1]).questions.length;
+      var ans = Object.keys(state.answers).length;
+      document.getElementById("answeredCounter").textContent = ans + " / " + total;
+    }
+
+    function renderOverallFaces() {
+      var container = document.getElementById("overallFacesContainer");
+      if (!container) return;
+      var k = getLangKey();
+      var html = "";
+      for (var i = 0; i < FACES.length; i++) {
+        var f = FACES[i];
+        var isAct = (state.overallSat === f.score) ? "active" : "";
+        html += '<button type="button" onclick="selectOverallSat(' + f.score + ')" ' +
+          'class="face-btn face-' + f.score + ' ' + isAct + ' py-3 px-1 rounded-2xl flex flex-col items-center justify-center gap-1">' +
+          '<i class="fa-solid ' + f.icon + ' text-2xl ' + f.color + '"></i>' +
+          '<span class="text-sm font-black">' + f.score + '</span>' +
+          '<span class="text-[10px] text-slate-500 font-bold leading-tight text-center">' + f[k] + '</span>' +
+          '</button>';
+      }
+      container.innerHTML = html;
+    }
+
+    function selectOverallSat(score) {
+      state.overallSat = score;
+      var errEl = document.getElementById("step3Error");
+      if (errEl) errEl.classList.add("hidden");
+      renderOverallFaces();
+    }
+
+    function updateProgress(step) {
+      var t = UI_TEXT[getLangKey()];
+      var pct = step === 1 ? "0%" : (step === 2 ? "50%" : "100%");
+      var txt = step === 1 ? t.p1 : (step === 2 ? t.p2 : t.p4);
+      document.getElementById("stepProgressPct").textContent = pct;
+      document.getElementById("stepProgressText").textContent = txt;
+      document.getElementById("progressBar").style.width = pct;
+    }
+
+    function submitFinalSurvey() {
+      var t = UI_TEXT[getLangKey()];
+      var st = STAGES_DATA[state.stageNum] || STAGES_DATA[1];
+      for (var qIdx = 1; qIdx <= st.questions.length; qIdx++) {
+        if (!state.answers[qIdx]) {
+          var err = document.getElementById("step3Error");
+          if (err) {
+            err.textContent = t.err2 || "يرجى الإجابة على جميع الأسئلة قبل الإرسال.";
+            err.classList.remove("hidden");
+          }
+          var el = document.getElementById("qCard_" + qIdx);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            el.style.border = "2px solid #DC2626";
+            el.style.backgroundColor = "#FEF2F2";
+            setTimeout(function() { el.style.border = ""; el.style.backgroundColor = ""; }, 3500);
+          }
+          return;
+        }
+      }
+
+      var scores = Object.values(state.answers);
+      var sum = 0;
+      for (var s = 0; s < scores.length; s++) sum += Number(scores[s]);
+      var avgScore = scores.length ? (sum / scores.length).toFixed(2) : String(state.overallSat);
+
+      var subDate = document.getElementById("submissionDateInput").value;
+      var rawNotes = (document.getElementById("notesInput") || {}).value || "";
+      var finalNotes = rawNotes.trim();
+      var payload = {
+        Survey_ID: "NZ-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
+        Submission_Date: subDate,
+        Language: state.lang,
+        Center_Number: document.getElementById("centerNumberInput").value.trim(),
+        Group_Number: document.getElementById("groupNumberInput").value.trim(),
+        Nationality: state.nationality,
+        Stage_AR: STAGES_DATA[state.stageNum].name.ar,
+        Stage_Num: state.stageNum,
+        Gender: state.gender,
+        Age_Group: document.getElementById("ageGroupSelect").value,
+        Needs_Assistance: state.assistance,
+        Overall_Satisfaction: "",
+        Notes: finalNotes,
+        Overall_Score: avgScore
+      };
+
+      for (var i = 1; i <= 16; i++) {
+        var key = "Q" + (i < 10 ? "0" + i : i) + "_Score";
+        payload[key] = state.answers[i] || "";
+      }
+
+      var btn = document.getElementById("btnSubmitFinal");
+      btn.disabled = true;
+      document.getElementById("txtSubmitBtn").textContent = t.btnSaving;
+
+      var finishAndLock = function() {
+        if (!state.isAdmin) {
+          localStorage.setItem("nozoly_done_" + state.stageNum + "_" + subDate, "1");
+          localStorage.setItem("nozoly_last_lang", state.lang);
+        }
+        showThankYou();
+      };
+
+      callSurveyBackend(
+        "submitSurveyResponse",
+        payload,
+        finishAndLock,
+        function(e) {
+          alert("Error: " + (e && e.message ? e.message : e));
+          btn.disabled = false;
+          document.getElementById("txtSubmitBtn").textContent = t.btnSubmit;
+        }
+      );
+    }
+
+    function showThankYou() {
+      state.step = 4;
+      document.getElementById("step1Section").classList.add("hidden");
+      document.getElementById("step2Section").classList.add("hidden");
+      document.getElementById("thankYouSection").classList.remove("hidden");
+
+      if (!state.isLocked) {
+        var resetBox = document.getElementById("adminResetBox");
+        if (resetBox) resetBox.classList.remove("hidden");
+        var closedEl = document.getElementById("closedSubmissionText");
+        if (closedEl && closedEl.parentElement) closedEl.parentElement.classList.add("hidden");
+      }
+
+      updateProgress(4);
+      window.scrollTo(0, 0);
+    }
+
+    // أدوات رموز QR Code ولوحة الإدارة
+    function buildAdminQrCards() {
+      var grid = document.getElementById("adminQrGrid");
+      var printGrid = document.getElementById("printQrGrid");
+      var gHtml = "";
+      var pHtml = "";
+
+      for (var i = 1; i <= 13; i++) {
+        var st = STAGES_DATA[i];
+        var link = getStageSiteUrl(i);
+        var qr = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&color=1A4B82&bgcolor=FFFFFF&margin=10&data=" + encodeURIComponent(link);
+
+        gHtml += '<div class="p-3 rounded-2xl border bg-slate-50 flex flex-col justify-between gap-2">' +
+          '<div class="flex items-start gap-2.5">' +
+            '<img src="' + qr + '" class="w-16 h-16 rounded-xl border bg-white p-1 shrink-0">' +
+            '<div class="min-w-0">' +
+              '<div class="font-extrabold text-xs text-[#1A4B82]">' + st.name.ar + '</div>' +
+              '<div class="text-[10px] text-slate-500 truncate">' + st.name.ms + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex gap-1.5 pt-2 border-t">' +
+            '<button type="button" onclick="state.isLocked=false; var s=document.getElementById(\'stageSelectInput\'); if(s)s.disabled=false; changeStage(' + i + '); state.isLocked=true; s=document.getElementById(\'stageSelectInput\'); if(s){s.disabled=true; s.classList.add(\'bg-slate-100\',\'cursor-not-allowed\');} var b=document.getElementById(\'stageLockBadge\'); if(b)b.classList.remove(\'hidden\'); closeAdminModal();" class="flex-1 bg-white border border-[#1A4B82]/30 text-[#1A4B82] text-[11px] font-bold py-1.5 rounded-lg">معاينة</button>' +
+            '<button type="button" onclick="copyText(\'' + link + '\', \'cp_' + i + '\')" class="flex-1 bg-[#1A4B82] text-white text-[11px] font-bold py-1.5 rounded-lg"><span id="cp_' + i + '">نسخ الرابط</span></button>' +
+          '</div>' +
+        '</div>';
+
+        pHtml += '<div class="border-2 border-[#1A4B82] rounded-2xl p-4 flex items-center gap-4 break-inside-avoid">' +
+          '<img src="' + qr + '" class="w-24 h-24 rounded-xl border p-1 shrink-0">' +
+          '<div class="space-y-1">' +
+            '<div class="text-xs font-black text-[#1A4B82]">NOZOLY | نزلي</div>' +
+            '<div class="text-sm font-black text-slate-900">' + st.name.ar + '</div>' +
+            '<div class="text-xs font-bold text-slate-700">' + st.name.ms + '</div>' +
+            '<div class="text-[11px] text-slate-500">' + st.name.en + '</div>' +
+          '</div>' +
+        '</div>';
+      }
+      grid.innerHTML = gHtml;
+      printGrid.innerHTML = pHtml;
+    }
+
+    function openSingleQrModal() {
+      var st = STAGES_DATA[state.stageNum];
+      var link = getStageSiteUrl(state.stageNum);
+      var qr = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=1A4B82&bgcolor=FFFFFF&margin=10&data=" + encodeURIComponent(link);
+      document.getElementById("singleQrTitle").textContent = st.name.ar;
+      document.getElementById("singleQrImg").src = qr;
+      document.getElementById("singleQrUrl").value = link;
+      document.getElementById("singleQrModal").classList.remove("hidden");
+    }
+
+    function closeSingleQrModal() {
+      document.getElementById("singleQrModal").classList.add("hidden");
+    }
+
+    function openAdminModal() {
+      buildAdminQrCards();
+      document.getElementById("adminModal").classList.remove("hidden");
+      loadAdminLiveSummary();
+    }
+
+    function runSyncSurveyLogic() {
+      var btn = document.getElementById("syncLogicBtn");
+      var origHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري المزامنة...';
+      }
+      callSurveyBackend(
+        "syncSurveyLogicSheetFromApp",
+        STAGES_DATA,
+        function(res) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+          alert(res && res.status === "success"
+            ? "تمت مزامنة ورقة Survey_Logic بنجاح."
+            : "تعذّرت المزامنة، تأكد من وجود ورقة Survey_Logic في جدول البيانات.");
+        },
+        function(err) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+          alert("خطأ أثناء المزامنة: " + (err && err.message ? err.message : err));
+        }
+      );
+    }
+
+    function loadAdminLiveSummary() {
+      var liveSec = document.getElementById("adminLiveSection");
+      var dashEl = document.getElementById("adminDashboardBox");
+      if (!dashEl && liveSec) {
+        dashEl = document.createElement("div");
+        dashEl.id = "adminDashboardBox";
+        dashEl.style.marginTop = "10px";
+        liveSec.appendChild(dashEl);
+      }
+      if (dashEl) dashEl.innerHTML = '<div style="font-size:11px; color:#64748B; padding:6px 0;">جارٍ تحديث لوحة المؤشرات...</div>';
+
+      callSurveyBackend(
+        "getAdminDashboardSummary",
+        undefined,
+        function(res) {
+          if (!res) return;
+          if (document.getElementById("statTotal")) document.getElementById("statTotal").textContent = (res.total || 0) + " (" + (res.todayCount || 0) + ")";
+          if (document.getElementById("statAvg")) document.getElementById("statAvg").textContent = (res.avgScore || 0) + " / 5 (" + (res.satisfactionPct || 0) + "%)";
+          if (document.getElementById("statUrgent")) document.getElementById("statUrgent").textContent = res.assistCount || 0;
+
+          var sheetBtn = document.getElementById("openSheetBtn");
+          if (res.sheetUrl && sheetBtn) {
+            sheetBtn.href = res.sheetUrl;
+            sheetBtn.style.display = "inline-block";
+          }
+
+          if (!dashEl) return;
+          var rowsHtml = (res.stageStats || []).map(function(st) {
+            var stName = (typeof STAGES_DATA !== "undefined" && STAGES_DATA[st.num]) ? STAGES_DATA[st.num].name.ar : ("مرحلة " + st.num);
+            var badgeBg = st.count === 0 ? "#F1F5F9" : (st.pct >= 80 ? "#DCFCE7" : (st.pct >= 60 ? "#FEF3C7" : "#FEE2E2"));
+            var badgeColor = st.count === 0 ? "#64748B" : (st.pct >= 80 ? "#166534" : (st.pct >= 60 ? "#92400E" : "#991B1B"));
+            var scoreText = st.count === 0 ? "لا توجد بيانات" : (st.avg + "/5 (" + st.pct + "%)");
+            return '<tr style="border-bottom:1px solid #E2E8F0;">' +
+              '<td style="padding:5px 6px; font-weight:bold; color:#1E293B;">' + stName + '</td>' +
+              '<td style="padding:5px 6px; text-align:center; font-weight:bold;">' + st.count + '</td>' +
+              '<td style="padding:5px 6px; text-align:center;"><span style="background:' + badgeBg + '; color:' + badgeColor + '; padding:2px 7px; border-radius:999px; font-weight:bold; font-size:10px;">' + scoreText + '</span></td>' +
+              '<td style="padding:5px 6px; text-align:center; font-weight:bold; color:' + (st.assist > 0 ? "#DC2626" : "#64748B") + ';">' + st.assist + '</td>' +
+            '</tr>';
+          }).join("");
+
+          dashEl.innerHTML =
+            '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px;">' +
+              '<div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px; text-align:center;">' +
+                '<div style="font-size:10px; color:#64748B;">التقييمات الحرجة (≤ 2.5)</div>' +
+                '<div style="font-size:13px; font-weight:800; color:#DC2626;">' + (res.criticalCount || 0) + '</div>' +
+              '</div>' +
+              '<div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px; text-align:center;">' +
+                '<div style="font-size:10px; color:#64748B;">نسبة الرضا العامة</div>' +
+                '<div style="font-size:13px; font-weight:800; color:#0D9488;">' + (res.satisfactionPct || 0) + '% (' + (res.avgScore || 0) + '/5)</div>' +
+              '</div>' +
+              '<div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px; text-align:center;">' +
+                '<div style="font-size:10px; color:#64748B;">مساعدة خاصة عاجلة</div>' +
+                '<div style="font-size:13px; font-weight:800; color:#DC2626;">' + (res.assistCount || 0) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="max-height:135px; overflow-y:auto; background:#fff; border:1px solid #E2E8F0; border-radius:8px;">' +
+              '<table style="width:100%; border-collapse:collapse; font-size:11px; text-align:right;">' +
+                '<thead style="background:#F1F5F9; color:#475569; position:sticky; top:0;">' +
+                  '<tr><th style="padding:5px 6px;">المرحلة</th><th style="padding:5px 6px; text-align:center;">الردود</th><th style="padding:5px 6px; text-align:center;">الرضا</th><th style="padding:5px 6px; text-align:center;">مساعدة</th></tr>' +
+                '</thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>';
+        },
+        function(err) {
+          if (dashEl) dashEl.innerHTML = '<div style="color:#DC2626; font-size:11px;">خطأ: ' + (err && err.message ? err.message : err) + '</div>';
+        }
+      );
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    function runSyncLinks() {
+      var btn = document.getElementById("btnSyncLinks");
+      btn.disabled = true;
+      btn.textContent = "جارٍ التحديث...";
+      callSurveyBackend(
+        "updateSurveyLinksSheet",
+        WEB_APP_URL,
+        function() {
+          btn.disabled = false;
+          btn.textContent = "تم تحديث Survey_Links ✓";
+        },
+        function(e) {
+          btn.disabled = false;
+          btn.textContent = "تحديث ورقة Survey_Links";
+          alert(e && e.message ? e.message : e);
+        }
+      );
+    }
+
+    function runSyncLogic() {
+      var btn = document.getElementById("btnSyncLogic");
+      btn.disabled = true;
+      btn.textContent = "جارٍ المزامنة...";
+      callSurveyBackend(
+        "syncSurveyLogicSheetFromApp",
+        STAGES_DATA,
+        function() {
+          btn.disabled = false;
+          btn.textContent = "تمت مزامنة Survey_Logic ✓";
+        },
+        function(e) {
+          btn.disabled = false;
+          btn.textContent = "مزامنة ورقة Survey_Logic";
+          alert(e && e.message ? e.message : e);
+        }
+      );
+    }
+
+    function copyText(txt, lblId) {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      var el = document.getElementById(lblId);
+      if (el) {
+        var old = el.textContent;
+        el.textContent = "تم النسخ ✓";
+        setTimeout(function() { el.textContent = old; }, 1800);
+      }
+    }
+
+    // التشغيل المباشر الفوري فور قراءة الصفحة
+    (function initApp() {
+      var today = new Date().toISOString().split("T")[0];
+      document.getElementById("submissionDateInput").value = today;
+      document.getElementById("todayDateBadge").textContent = today;
+      applyFullTranslation();
+
+      if (typeof google !== "undefined" && google.script && google.script.url) {
+        google.script.url.getLocation(function(loc) {
+          var p = (loc && loc.parameter) ? loc.parameter : {};
+          applyUrlSettings(p.stage, p.lock, p.admin);
+        });
+      } else {
+        var urlParams = new URLSearchParams(window.location.search);
+        applyUrlSettings(urlParams.get("stage"), urlParams.get("lock"), urlParams.get("admin"));
+      }
+
+      callSurveyBackend(
+        "getSurveyLogicFromSheet",
+        undefined,
+        function(remoteStages) {
+          if (remoteStages && Object.keys(remoteStages).length) {
+            Object.keys(remoteStages).forEach(function(k) {
+              if (STAGES_DATA[k]) {
+                if (remoteStages[k].name && remoteStages[k].name.ar) {
+                  STAGES_DATA[k].name = remoteStages[k].name;
+                }
+                if (remoteStages[k].questions && remoteStages[k].questions.length) {
+                  STAGES_DATA[k].questions = remoteStages[k].questions;
+                }
+              }
+            });
+            applyFullTranslation();
+            renderStageInfo();
+            if (state.step === 2) renderQuestions();
+          }
+        },
+        function() {}
+      );
+    })();
+
+    (function setupAdminModalTranslation() {
+      var origTextMap = new WeakMap();
+      var isUpdating = false;
+
+      var ADMIN_DICT = {
+        "إدارة رموز QR Code للمراحل الـ 13 ومزامنة Google Sheets": {
+          en: "13 Stages QR Code & Live Dashboard",
+          ms: "Pengurusan Kod QR 13 Peringkat & Papan Pemuka"
+        },
+        "الملخص الحي للمنظومة": {
+          en: "Live System Summary",
+          ms: "Ringkasan Langsung Sistem"
+        },
+        "تحديث": {
+          en: "Refresh",
+          ms: "Kemas Kini"
+        },
+        "فتح Google Sheets": {
+          en: "Open Google Sheets",
+          ms: "Buka Google Sheets"
+        },
+        "إجمالي الردود (اليوم)": {
+          en: "Total Responses (Today)",
+          ms: "Jumlah Maklum Balas (Hari Ini)"
+        },
+        "متوسط الرضا": {
+          en: "Average Satisfaction",
+          ms: "Purata Kepuasan"
+        },
+        "التقييمات الحرجة (≤ 2.5)": {
+          en: "Critical Ratings (≤ 2.5)",
+          ms: "Penilaian Kritikal (≤ 2.5)"
+        },
+        "نسبة الرضا العامة": {
+          en: "Overall Satisfaction",
+          ms: "Kepuasan Keseluruhan"
+        },
+        "مساعدة خاصة عاجلة": {
+          en: "Urgent Special Assistance",
+          ms: "Bantuan Khas Segera"
+        },
+        "طباعة رموز (13) QR Code": {
+          en: "Print All (13) QR Codes",
+          ms: "Cetak Semua (13) Kod QR"
+        },
+        "لا توجد بيانات": {
+          en: "No data",
+          ms: "Tiada data"
+        },
+        "جاري التحميل...": {
+          en: "Loading...",
+          ms: "Memuatkan..."
+        },
+        "نسخ الرابط": {
+          en: "Copy Link",
+          ms: "Salin Pautan"
+        },
+        "تم النسخ": {
+          en: "Copied",
+          ms: "Disalin"
+        },
+        "معاينة": {
+          en: "Preview",
+          ms: "Pratonton"
+        },
+        "المرحلة": {
+          en: "Stage",
+          ms: "Peringkat"
+        },
+        "الردود": {
+          en: "Responses",
+          ms: "Maklum Balas"
+        },
+        "الرضا": {
+          en: "Satisfaction",
+          ms: "Kepuasan"
+        },
+        "مساعدة": {
+          en: "Assistance",
+          ms: "Bantuan"
+        }
+      };
+
+      var SORTED_KEYS = Object.keys(ADMIN_DICT).sort(function(a, b) {
+        return b.length - a.length;
+      });
+
+      function getAdminRoot() {
+        var liveSec = document.getElementById("adminLiveSection");
+        if (!liveSec) return null;
+        return document.getElementById("adminModal") || liveSec.parentElement;
+      }
+
+      function translateTextValue(orig, lang) {
+        var trimmed = orig.trim();
+        if (!trimmed) return orig;
+
+        var stageMatch = trimmed.match(/^مرحلة\s*(\d+)\s*[:：]/);
+        if (stageMatch && typeof STAGES_DATA !== "undefined" && STAGES_DATA[stageMatch[1]]) {
+          var stName = STAGES_DATA[stageMatch[1]].name;
+          if (stName && stName[lang]) {
+            return orig.replace(trimmed, stName[lang]);
+          }
+        }
+
+        if (lang === "ar") return orig;
+
+        for (var i = 0; i < SORTED_KEYS.length; i++) {
+          var arKey = SORTED_KEYS[i];
+          if (trimmed.indexOf(arKey) !== -1 && ADMIN_DICT[arKey][lang]) {
+            return orig.replace(arKey, ADMIN_DICT[arKey][lang]);
+          }
+        }
+        return orig;
+      }
+
+      function translateAdminModal() {
+        var root = getAdminRoot();
+        if (!root || isUpdating) return;
+        isUpdating = true;
+        try {
+          var lang = (typeof getLangKey === "function") ? getLangKey() : "ar";
+          root.dir = (lang === "ar") ? "rtl" : "ltr";
+
+          var tables = root.querySelectorAll("table");
+          for (var t = 0; t < tables.length; t++) {
+            tables[t].style.textAlign = (lang === "ar") ? "right" : "left";
+          }
+
+          var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+          var node;
+          while ((node = walker.nextNode())) {
+            if (!origTextMap.has(node)) {
+              origTextMap.set(node, node.nodeValue);
+            }
+            var orig = origTextMap.get(node);
+            var translated = translateTextValue(orig, lang);
+            if (node.nodeValue !== translated) {
+              node.nodeValue = translated;
+            }
+          }
+        } finally {
+          isUpdating = false;
+        }
+      }
+
+      if (typeof applyFullTranslation === "function") {
+        var _origApplyFullTranslation = applyFullTranslation;
+        applyFullTranslation = function() {
+          _origApplyFullTranslation.apply(this, arguments);
+          translateAdminModal();
+        };
+      }
+
+      var root = getAdminRoot();
+      if (root && typeof MutationObserver !== "undefined") {
+        var obs = new MutationObserver(function() {
+          translateAdminModal();
+        });
+        obs.observe(root, { childList: true, subtree: true });
+      }
+
+      translateAdminModal();
+    })();
+
+    (function setupPrintQRTranslation() {
+      var PRINT_DICT = {
+        "إدارة رموز QR Code للمراحل الـ 13 ومزامنة Google Sheets": {
+          en: "13 Stages QR Codes",
+          ms: "Kod QR 13 Peringkat"
+        },
+        "رموز QR Code للمراحل الـ 13": {
+          en: "13 Stages QR Codes",
+          ms: "Kod QR 13 Peringkat"
+        },
+        "بطاقات رموز QR للمراحل الـ 13": {
+          en: "13 Stages QR Code Cards",
+          ms: "Kad Kod QR 13 Peringkat"
+        },
+        "طباعة رموز (13) QR Code": {
+          en: "Print All (13) QR Codes",
+          ms: "Cetak Semua (13) Kod QR"
+        },
+        "استبيان تجربة ورضا الحجاج": {
+          en: "Pilgrim Experience & Satisfaction Survey",
+          ms: "Soal Selidik Pengalaman & Kepuasan Jemaah"
+        },
+        "استبيان تجربة الحاج": {
+          en: "Pilgrim Experience Survey",
+          ms: "Soal Selidik Pengalaman Jemaah"
+        },
+        "امسح الرمز لتقييم هذه المرحلة": {
+          en: "Scan QR code to rate this stage",
+          ms: "Imbas kod QR untuk menilai peringkat ini"
+        },
+        "امسح الرمز لتقييم المرحلة": {
+          en: "Scan QR code to rate this stage",
+          ms: "Imbas kod QR untuk menilai peringkat ini"
+        },
+        "امسح الرمز للمشاركة في الاستبيان": {
+          en: "Scan QR code to take the survey",
+          ms: "Imbas kod QR untuk menyertai soal selidik"
+        },
+        "امسح الرمز بالكاميرا": {
+          en: "Scan with your camera",
+          ms: "Imbas menggunakan kamera anda"
+        },
+        "امسح الرمز": {
+          en: "Scan QR Code",
+          ms: "Imbas Kod QR"
+        },
+        "رأيك يهمنا": {
+          en: "Your feedback matters",
+          ms: "Maklum balas anda amat dihargai"
+        },
+        "طباعة الصفحة": {
+          en: "Print Page",
+          ms: "Cetak Halaman"
+        },
+        "طباعة الكل": {
+          en: "Print All",
+          ms: "Cetak Semua"
+        },
+        "طباعة": {
+          en: "Print",
+          ms: "Cetak"
+        },
+        "إغلاق": {
+          en: "Close",
+          ms: "Tutup"
+        },
+        "نزولي": {
+          en: "Nozoly",
+          ms: "Nozoly"
+        }
+      };
+
+      var SORTED_PRINT_KEYS = Object.keys(PRINT_DICT).sort(function(a, b) {
+        return b.length - a.length;
+      });
+
+      function translatePrintText(text, lang) {
+        if (!text || !/[\u0600-\u06FF]/.test(text)) return text;
+        var trimmed = text.trim();
+
+        var stageMatch = trimmed.match(/^مرحلة\s*(\d+)\s*[:：]?/);
+        if (stageMatch && typeof STAGES_DATA !== "undefined" && STAGES_DATA[stageMatch[1]]) {
+          var stName = STAGES_DATA[stageMatch[1]].name;
+          if (stName && stName[lang]) {
+            return text.replace(trimmed, stName[lang]);
+          }
+        }
+
+        var result = text;
+        for (var i = 0; i < SORTED_PRINT_KEYS.length; i++) {
+          var arKey = SORTED_PRINT_KEYS[i];
+          if (result.indexOf(arKey) !== -1 && PRINT_DICT[arKey][lang]) {
+            result = result.split(arKey).join(PRINT_DICT[arKey][lang]);
+          }
+        }
+        return result;
+      }
+
+      function applyPrintDocTranslation(win, lang) {
+        if (!win || !win.document || !win.document.body || lang === "ar") return;
+        try {
+          win.document.documentElement.dir = "ltr";
+          win.document.documentElement.lang = lang;
+          win.document.body.dir = "ltr";
+
+          if (win.document.title) {
+            win.document.title = translatePrintText(win.document.title, lang);
+          }
+
+          var walker = win.document.createTreeWalker(win.document.body, NodeFilter.SHOW_TEXT, null, false);
+          var node;
+          while ((node = walker.nextNode())) {
+            var parentTag = node.parentElement ? node.parentElement.tagName : "";
+            if (parentTag === "STYLE" || parentTag === "SCRIPT") continue;
+            var translated = translatePrintText(node.nodeValue, lang);
+            if (translated !== node.nodeValue) {
+              node.nodeValue = translated;
+            }
+          }
+        } catch (e) {}
+      }
+
+      var _origWindowOpen = window.open;
+      window.open = function(url) {
+        var win = _origWindowOpen.apply(window, arguments);
+        var lang = (typeof getLangKey === "function") ? getLangKey() : "ar";
+        if (!win || lang === "ar" || (url && url !== "about:blank")) return win;
+
+        function hookDocument(targetWin) {
+          try {
+            var doc = targetWin.document;
+            if (!doc || doc._nozolyHooked) return;
+            doc._nozolyHooked = true;
+
+            var _origOpen = doc.open;
+            var _origWrite = doc.write;
+            var _origWriteln = doc.writeln;
+            var _origClose = doc.close;
+
+            doc.open = function() {
+              var res = _origOpen.apply(doc, arguments);
+              doc._nozolyHooked = false;
+              hookDocument(targetWin);
+              return res;
+            };
+            doc.write = function() {
+              var res = _origWrite.apply(doc, arguments);
+              setTimeout(function() { applyPrintDocTranslation(targetWin, lang); }, 50);
+              return res;
+            };
+            doc.writeln = function() {
+              var res = _origWriteln.apply(doc, arguments);
+              setTimeout(function() { applyPrintDocTranslation(targetWin, lang); }, 50);
+              return res;
+            };
+            doc.close = function() {
+              var res = _origClose.apply(doc, arguments);
+              applyPrintDocTranslation(targetWin, lang);
+              return res;
+            };
+          } catch (e) {}
+        }
+
+        hookDocument(win);
+
+        try {
+          var _origPrint = win.print;
+          win.print = function() {
+            applyPrintDocTranslation(win, lang);
+            return _origPrint.apply(win, arguments);
+          };
+        } catch (e) {}
+
+        return win;
+      };
+    })();
+  </script>
+</body>
+</html>
