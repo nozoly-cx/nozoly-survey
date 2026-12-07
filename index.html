@@ -419,15 +419,18 @@
             <i class="fa-solid fa-chart-column text-[#008B9B]"></i>
             <span>لوحة مؤشرات قياس تجربة ورضا الحجاج</span>
           </strong>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="loadAdminLiveSummary()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg px-2.5 py-1.5 text-xs transition">
-              🔄 تحديث
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="loadAdminLiveSummary()" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 border border-slate-300 text-[#1A4B82] font-extrabold rounded-xl px-3 py-1.5 text-xs shadow-sm transition">
+              <i class="fa-solid fa-arrows-rotate text-[#008B9B]"></i>
+              <span>تحديث</span>
             </button>
-            <a id="openSheetBtn" href="#" target="_blank" style="display:none;" class="bg-[#1A4B82] hover:bg-[#103158] text-white no-underline font-bold rounded-lg px-3 py-1.5 text-xs transition">
-              📑 فتح Google Sheets
+            <a id="openSheetBtn" href="#" target="_blank" style="display:none;" class="inline-flex items-center gap-1.5 bg-[#1A4B82] hover:bg-[#103158] text-white no-underline font-extrabold rounded-xl px-3.5 py-1.5 text-xs shadow-sm transition">
+              <i class="fa-solid fa-table"></i>
+              <span>فتح جدول بيانات الاستبيانات</span>
             </a>
-            <button type="button" id="syncLogicBtn" onclick="runSyncSurveyLogic()" style="display:none;" class="bg-[#0F2D52] hover:bg-[#1A4B82] text-white font-bold rounded-lg px-3 py-1.5 text-xs transition">
-              <i class="fa-solid fa-rotate"></i> مزامنة Survey_Logic
+            <button type="button" id="syncLogicBtn" onclick="runSyncSurveyLogic()" style="display:none;" class="inline-flex items-center gap-1.5 bg-[#0F2D52] hover:bg-[#1A4B82] text-white font-extrabold rounded-xl px-3 py-1.5 text-xs shadow-sm transition">
+              <i class="fa-solid fa-rotate"></i>
+              <span>مزامنة Survey_Logic</span>
             </button>
           </div>
         </div>
