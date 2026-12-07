@@ -7,6 +7,7 @@
   <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=13t9SWhXghQBdu1Q76o6B8Pt5tENlYxG_&sz=w128&v=3">
 <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=13t9SWhXghQBdu1Q76o6B8Pt5tENlYxG_&sz=w180&v=3">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
@@ -412,29 +413,25 @@
         <h3 class="font-extrabold text-base text-[#1A4B82]"><i class="fa-solid fa-sliders ml-1.5"></i> إدارة رموز QR Code للمراحل الـ 13 ومزامنة Google Sheets</h3>
         <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div id="adminLiveSection" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:12px; margin-bottom:14px; flex-shrink:0;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
-          <strong style="color:#1A4B82; font-size:13px;">📊 الملخص الحي للمنظومة</strong>
-          <div>
-            <button type="button" onclick="loadAdminLiveSummary()" style="background:#E2E8F0; border:none; border-radius:6px; padding:4px 10px; font-size:12px; cursor:pointer;">🔄 تحديث</button>
-            <a id="openSheetBtn" href="#" target="_blank" style="display:none; background:#1A4B82; color:#fff; text-decoration:none; border-radius:6px; padding:4px 12px; font-size:12px; font-weight:bold; margin-right:6px;">📑 فتح Google Sheets</a>
-            <button type="button" id="syncLogicBtn" onclick="runSyncSurveyLogic()" style="display:none; background:#0F2D52; color:#fff; border:none; border-radius:6px; padding:4px 12px; font-size:12px; font-weight:bold; cursor:pointer; margin-right:6px;"><i class="fa-solid fa-rotate"></i> مزامنة Survey_Logic</button>
+      <div id="adminLiveSection" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-4 overflow-y-auto max-h-[58vh] shrink-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <strong class="text-[#1A4B82] text-sm font-extrabold flex items-center gap-1.5">
+            <i class="fa-solid fa-chart-column text-[#008B9B]"></i>
+            <span>لوحة مؤشرات قياس تجربة ورضا الحجاج</span>
+          </strong>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="loadAdminLiveSummary()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg px-2.5 py-1.5 text-xs transition">
+              🔄 تحديث
+            </button>
+            <a id="openSheetBtn" href="#" target="_blank" style="display:none;" class="bg-[#1A4B82] hover:bg-[#103158] text-white no-underline font-bold rounded-lg px-3 py-1.5 text-xs transition">
+              📑 فتح Google Sheets
+            </a>
+            <button type="button" id="syncLogicBtn" onclick="runSyncSurveyLogic()" style="display:none;" class="bg-[#0F2D52] hover:bg-[#1A4B82] text-white font-bold rounded-lg px-3 py-1.5 text-xs transition">
+              <i class="fa-solid fa-rotate"></i> مزامنة Survey_Logic
+            </button>
           </div>
         </div>
-
-        <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; text-align:center; margin-bottom:10px;">
-          <div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px;">
-            <div style="font-size:11px; color:#64748B;">إجمالي الردود (اليوم)</div>
-            <div id="statTotal" style="font-size:15px; font-weight:bold; color:#1A4B82;">...</div>
-          </div>
-          <div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px;">
-            <div style="font-size:11px; color:#64748B;">متوسط الرضا</div>
-            <div id="statAvg" style="font-size:15px; font-weight:bold; color:#008B9B;">...</div>
-          </div>
-          <div style="display:none;">
-            <div id="statUrgent">...</div>
-          </div>
-        </div>
+        <div id="adminDashboardBox"></div>
       </div>
 
       <div class="flex flex-wrap gap-2 mb-4">
@@ -1519,24 +1516,16 @@
     }
 
     function loadAdminLiveSummary() {
-      var liveSec = document.getElementById("adminLiveSection");
       var dashEl = document.getElementById("adminDashboardBox");
-      if (!dashEl && liveSec) {
-        dashEl = document.createElement("div");
-        dashEl.id = "adminDashboardBox";
-        dashEl.style.marginTop = "10px";
-        liveSec.appendChild(dashEl);
+      if (dashEl) {
+        dashEl.innerHTML = '<div class="text-xs text-slate-500 text-center py-6 font-bold">جارٍ تحديث لوحة المؤشرات...</div>';
       }
-      if (dashEl) dashEl.innerHTML = '<div style="font-size:11px; color:#64748B; padding:6px 0;">جارٍ تحديث لوحة المؤشرات...</div>';
 
       callSurveyBackend(
         "getAdminDashboardSummary",
         undefined,
         function(res) {
-          if (!res) return;
-          if (document.getElementById("statTotal")) document.getElementById("statTotal").textContent = (res.total || 0) + " (" + (res.todayCount || 0) + ")";
-          if (document.getElementById("statAvg")) document.getElementById("statAvg").textContent = (res.avgScore || 0) + " / 5 (" + (res.satisfactionPct || 0) + "%)";
-          if (document.getElementById("statUrgent")) document.getElementById("statUrgent").textContent = res.assistCount || 0;
+          if (!res || !dashEl) return;
 
           var sheetBtn = document.getElementById("openSheetBtn");
           if (res.sheetUrl && sheetBtn) {
@@ -1544,46 +1533,151 @@
             sheetBtn.style.display = "inline-block";
           }
 
-          if (!dashEl) return;
+          var totalCount = Number(res.total || 0);
+          var todayCount = Number(res.todayCount || 0);
+          var avgScore = Number(res.avgScore || 0);
+          var satPct = Number(res.satisfactionPct || 0);
+          var assistCount = Number(res.assistCount || 0);
+          var criticalCount = Number(res.criticalCount || 0);
+
+          function getStageStatus(count, pct) {
+            if (!count || count === 0) return { label: "لا توجد بيانات", bg: "#F1F5F9", color: "#64748B" };
+            if (pct >= 80) return { label: "ممتاز", bg: "#DCFCE7", color: "#166534" };
+            if (pct >= 60) return { label: "متوسط", bg: "#FEF3C7", color: "#92400E" };
+            return { label: "يحتاج تدخل", bg: "#FEE2E2", color: "#991B1B" };
+          }
+
+          var chartLabels = [];
+          var chartAvgs = [];
+          var chartCounts = [];
+
           var rowsHtml = (res.stageStats || []).map(function(st) {
-            var stName = (typeof STAGES_DATA !== "undefined" && STAGES_DATA[st.num]) ? STAGES_DATA[st.num].name.ar : ("مرحلة " + st.num);
-            var badgeBg = st.count === 0 ? "#F1F5F9" : (st.pct >= 80 ? "#DCFCE7" : (st.pct >= 60 ? "#FEF3C7" : "#FEE2E2"));
-            var badgeColor = st.count === 0 ? "#64748B" : (st.pct >= 80 ? "#166534" : (st.pct >= 60 ? "#92400E" : "#991B1B"));
-            var scoreText = st.count === 0 ? "لا توجد بيانات" : (st.avg + "/5 (" + st.pct + "%)");
-            return '<tr style="border-bottom:1px solid #E2E8F0;">' +
-              '<td style="padding:5px 6px; font-weight:bold; color:#1E293B;">' + stName + '</td>' +
-              '<td style="padding:5px 6px; text-align:center; font-weight:bold;">' + st.count + '</td>' +
-              '<td style="padding:5px 6px; text-align:center;"><span style="background:' + badgeBg + '; color:' + badgeColor + '; padding:2px 7px; border-radius:999px; font-weight:bold; font-size:10px;">' + scoreText + '</span></td>' +
-              '<td style="padding:5px 6px; text-align:center; font-weight:bold; color:' + (st.assist > 0 ? "#DC2626" : "#64748B") + ';">' + st.assist + '</td>' +
+            var stName = (typeof STAGES_DATA !== "undefined" && STAGES_DATA[st.num])
+              ? STAGES_DATA[st.num].name.ar
+              : ("مرحلة " + st.num);
+            var stCount = Number(st.count || 0);
+            var stAvg = Number(st.avg || 0);
+            var stPct = Number(st.pct || 0);
+            var stAssist = Number(st.assist || 0);
+            var status = getStageStatus(stCount, stPct);
+
+            chartLabels.push("م" + st.num);
+            chartAvgs.push(stCount > 0 ? stAvg : 0);
+            chartCounts.push(stCount);
+
+            return '<tr class="border-b border-slate-100 hover:bg-slate-50">' +
+              '<td class="py-1.5 px-2 font-bold text-slate-800">' + stName + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-bold text-slate-700">' + stCount + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-bold text-slate-700">' + (stCount > 0 ? stAvg.toFixed(2) : "-") + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-bold text-slate-700">' + (stCount > 0 ? stPct + "%" : "-") + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-bold ' + (stAssist > 0 ? 'text-red-600' : 'text-slate-400') + '">' + stAssist + '</td>' +
+              '<td class="py-1.5 px-2 text-center">' +
+                '<span style="background:' + status.bg + '; color:' + status.color + ';" class="px-2 py-0.5 rounded-full font-extrabold text-[10px] inline-block">' + status.label + '</span>' +
+              '</td>' +
             '</tr>';
           }).join("");
 
+          var overallStatus = getStageStatus(totalCount, satPct);
+          var footerRowHtml =
+            '<tr class="bg-slate-100 border-t-2 border-slate-300 font-extrabold text-slate-900">' +
+              '<td class="py-2 px-2">المجموع / المتوسط العام</td>' +
+              '<td class="py-2 px-2 text-center">' + totalCount + '</td>' +
+              '<td class="py-2 px-2 text-center">' + (totalCount > 0 ? avgScore.toFixed(2) : "-") + '</td>' +
+              '<td class="py-2 px-2 text-center">' + (totalCount > 0 ? satPct + "%" : "-") + '</td>' +
+              '<td class="py-2 px-2 text-center ' + (assistCount > 0 ? 'text-red-600' : 'text-slate-700') + '">' + assistCount + '</td>' +
+              '<td class="py-2 px-2 text-center">' +
+                '<span style="background:' + overallStatus.bg + '; color:' + overallStatus.color + ';" class="px-2 py-0.5 rounded-full font-extrabold text-[10px] inline-block">' + overallStatus.label + '</span>' +
+              '</td>' +
+            '</tr>';
+
           dashEl.innerHTML =
-            '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px;">' +
-              '<div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px; text-align:center;">' +
-                '<div style="font-size:10px; color:#64748B;">التقييمات الحرجة (≤ 2.5)</div>' +
-                '<div style="font-size:13px; font-weight:800; color:#DC2626;">' + (res.criticalCount || 0) + '</div>' +
+            '<div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-3 text-center">' +
+              '<div class="bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm">' +
+                '<div class="text-[10px] text-slate-500 font-bold">إجمالي الاستبيانات</div>' +
+                '<div class="text-lg font-black text-[#1A4B82] mt-0.5">' + totalCount + '</div>' +
+                '<div class="text-[10px] text-slate-400">اليوم: ' + todayCount + '</div>' +
               '</div>' +
-              '<div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px; text-align:center;">' +
-                '<div style="font-size:10px; color:#64748B;">نسبة الرضا العامة</div>' +
-                '<div style="font-size:13px; font-weight:800; color:#0D9488;">' + (res.satisfactionPct || 0) + '% (' + (res.avgScore || 0) + '/5)</div>' +
+              '<div class="bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm">' +
+                '<div class="text-[10px] text-slate-500 font-bold">متوسط الرضا العام</div>' +
+                '<div class="text-lg font-black text-[#1A4B82] mt-0.5">' + avgScore.toFixed(2) + ' <span class="text-xs font-bold text-slate-400">/ 5</span></div>' +
               '</div>' +
-              '<div style="background:#fff; border:1px solid #E2E8F0; border-radius:8px; padding:6px; text-align:center;">' +
-                '<div style="font-size:10px; color:#64748B;">مساعدة خاصة عاجلة</div>' +
-                '<div style="font-size:13px; font-weight:800; color:#DC2626;">' + (res.assistCount || 0) + '</div>' +
+              '<div class="bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm">' +
+                '<div class="text-[10px] text-slate-500 font-bold">نسبة الرضا العامة</div>' +
+                '<div class="text-lg font-black text-emerald-700 mt-0.5">' + satPct + '%</div>' +
+              '</div>' +
+              '<div class="bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm">' +
+                '<div class="text-[10px] text-slate-500 font-bold">طلبات المساعدة العاجلة</div>' +
+                '<div class="text-lg font-black text-red-600 mt-0.5">' + assistCount + '</div>' +
+              '</div>' +
+              '<div class="bg-white border border-slate-200 rounded-xl p-2.5 shadow-sm col-span-2 sm:col-span-1">' +
+                '<div class="text-[10px] text-slate-500 font-bold">التقييمات الحرجة (≤ 2.5)</div>' +
+                '<div class="text-lg font-black text-red-600 mt-0.5">' + criticalCount + '</div>' +
               '</div>' +
             '</div>' +
-            '<div style="max-height:135px; overflow-y:auto; background:#fff; border:1px solid #E2E8F0; border-radius:8px;">' +
-              '<table style="width:100%; border-collapse:collapse; font-size:11px; text-align:right;">' +
-                '<thead style="background:#F1F5F9; color:#475569; position:sticky; top:0;">' +
-                  '<tr><th style="padding:5px 6px;">المرحلة</th><th style="padding:5px 6px; text-align:center;">الردود</th><th style="padding:5px 6px; text-align:center;">الرضا</th><th style="padding:5px 6px; text-align:center;">مساعدة</th></tr>' +
-                '</thead>' +
-                '<tbody>' + rowsHtml + '</tbody>' +
-              '</table>' +
+            '<div class="bg-white border border-slate-200 rounded-xl overflow-hidden mb-3">' +
+              '<div class="bg-[#1B5E3A] text-white text-xs font-extrabold px-3 py-2">تحليل أداء مراحل رحلة الحاج الـ 13 (Stages Performance)</div>' +
+              '<div class="max-h-52 overflow-y-auto">' +
+                '<table class="w-full border-collapse text-[11px] text-right">' +
+                  '<thead class="bg-[#217346] text-white sticky top-0">' +
+                    '<tr>' +
+                      '<th class="py-1.5 px-2">اسم مرحلة رحلة الحاج</th>' +
+                      '<th class="py-1.5 px-2 text-center">الاستبيانات</th>' +
+                      '<th class="py-1.5 px-2 text-center">متوسط التقييم</th>' +
+                      '<th class="py-1.5 px-2 text-center">نسبة الرضا</th>' +
+                      '<th class="py-1.5 px-2 text-center">طلبات المساعدة</th>' +
+                      '<th class="py-1.5 px-2 text-center">حالة المرحلة</th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody>' + rowsHtml + footerRowHtml + '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bg-white border border-slate-200 rounded-xl p-3">' +
+              '<div class="text-xs font-extrabold text-[#1A4B82] mb-2">مقارنة متوسط التقييم وعدد الاستبيانات عبر المراحل الـ 13</div>' +
+              '<div style="height:190px; position:relative;"><canvas id="stagesPerfChart"></canvas></div>' +
             '</div>';
+
+          if (typeof Chart !== "undefined") {
+            if (window._nozolyStagesChart) {
+              window._nozolyStagesChart.destroy();
+            }
+            var ctx = document.getElementById("stagesPerfChart");
+            if (ctx) {
+              window._nozolyStagesChart = new Chart(ctx, {
+                type: "bar",
+                data: {
+                  labels: chartLabels,
+                  datasets: [
+                    {
+                      label: "متوسط التقييم (من 5)",
+                      data: chartAvgs,
+                      backgroundColor: "#1B5E3A",
+                      borderRadius: 4
+                    },
+                    {
+                      label: "عدد الاستبيانات",
+                      data: chartCounts,
+                      backgroundColor: "#008B9B",
+                      borderRadius: 4
+                    }
+                  ]
+                },
+                options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: {
+                    legend: { position: "bottom", labels: { font: { family: "Cairo", size: 11 } } }
+                  },
+                  scales: {
+                    y: { beginAtZero: true, suggestedMax: 5 }
+                  }
+                }
+              });
+            }
+          }
         },
         function(err) {
-          if (dashEl) dashEl.innerHTML = '<div style="color:#DC2626; font-size:11px;">خطأ: ' + (err && err.message ? err.message : err) + '</div>';
+          if (dashEl) dashEl.innerHTML = '<div class="text-red-600 text-xs font-bold">خطأ: ' + (err && err.message ? err.message : err) + '</div>';
         }
       );
     }
