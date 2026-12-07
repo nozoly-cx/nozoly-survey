@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Nozoly | Pilgrim Experience Survey</title>
+  <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=13t9SWhXghQBdu1Q76o6B8Pt5tENlYxG_&sz=w128">
+  <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=13t9SWhXghQBdu1Q76o6B8Pt5tENlYxG_&sz=w180">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -518,7 +520,7 @@
       for (var i = 1; i <= 13; i++) {
         var st = STAGES_DATA[i];
         var link = getStageSiteUrl(i);
-        var qrPrimary = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&color=1A4B82&bgcolor=FFFFFF&margin=8&data=" + encodeURIComponent(link);
+        var qrPrimary = "https://quickchart.io/qr?size=250&dark=1A4B82&light=FFFFFF&margin=2&text=" + encodeURIComponent(link);
         var qrBackup = "https://quickchart.io/qr?size=250&margin=1&dark=1A4B82&light=FFFFFF&text=" + encodeURIComponent(link);
 
         cardsHtml +=
@@ -1437,7 +1439,7 @@
       for (var i = 1; i <= 13; i++) {
         var st = STAGES_DATA[i];
         var link = getStageSiteUrl(i);
-        var qr = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&color=1A4B82&bgcolor=FFFFFF&margin=10&data=" + encodeURIComponent(link);
+        var qr = "https://quickchart.io/qr?size=250&dark=1A4B82&light=FFFFFF&margin=2&text=" + encodeURIComponent(link);
 
         gHtml += '<div class="p-3 rounded-2xl border bg-slate-50 flex flex-col justify-between gap-2">' +
           '<div class="flex items-start gap-2.5">' +
@@ -1470,7 +1472,7 @@
     function openSingleQrModal() {
       var st = STAGES_DATA[state.stageNum];
       var link = getStageSiteUrl(state.stageNum);
-      var qr = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=1A4B82&bgcolor=FFFFFF&margin=10&data=" + encodeURIComponent(link);
+      var qr = "https://quickchart.io/qr?size=300&dark=1A4B82&light=FFFFFF&margin=2&text=" + encodeURIComponent(link);
       document.getElementById("singleQrTitle").textContent = st.name.ar;
       document.getElementById("singleQrImg").src = qr;
       document.getElementById("singleQrUrl").value = link;
