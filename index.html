@@ -1450,7 +1450,7 @@
             '</div>' +
           '</div>' +
           '<div class="flex gap-1.5 pt-2 border-t">' +
-            '<button type="button" onclick="state.isLocked=false; var s=document.getElementById(\'stageSelectInput\'); if(s)s.disabled=false; changeStage(' + i + '); state.isLocked=true; s=document.getElementById(\'stageSelectInput\'); if(s){s.disabled=true; s.classList.add(\'bg-slate-100\',\'cursor-not-allowed\');} var b=document.getElementById(\'stageLockBadge\'); if(b)b.classList.remove(\'hidden\'); closeAdminModal();" class="flex-1 bg-white border border-[#1A4B82]/30 text-[#1A4B82] text-[11px] font-bold py-1.5 rounded-lg">معاينة</button>' +
+            '<button type="button" onclick="state.isLocked=false; var s=document.getElementById(\'stageSelectInput\'); if(s){s.disabled=false; s.classList.remove(\'bg-slate-100\',\'cursor-not-allowed\');} var b=document.getElementById(\'stageLockBadge\'); if(b)b.classList.add(\'hidden\'); changeStage(' + i + '); closeAdminModal();" class="flex-1 bg-white border border-[#1A4B82]/30 text-[#1A4B82] text-[11px] font-bold py-1.5 rounded-lg">معاينة</button>' +
             '<button type="button" onclick="copyText(\'' + link + '\', \'cp_' + i + '\')" class="flex-1 bg-[#1A4B82] text-white text-[11px] font-bold py-1.5 rounded-lg"><span id="cp_' + i + '">نسخ الرابط</span></button>' +
           '</div>' +
         '</div>';
