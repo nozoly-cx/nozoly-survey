@@ -1035,7 +1035,7 @@
       var st = parseInt(stParam, 10);
       if (st >= 1 && st <= 13) state.stageNum = st;
       state.isAdmin = (adminParam === "1" || adminParam === "true");
-      state.isLocked = (lockParam === "1" || lockParam === "true") && !state.isAdmin;
+      state.isLocked = (Boolean(stParam) || lockParam === "1" || lockParam === "true") && !state.isAdmin;
 
       var dateInput = document.getElementById("submissionDateInput");
       if (state.isAdmin) {
