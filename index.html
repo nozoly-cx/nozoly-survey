@@ -1474,7 +1474,7 @@
       var st = STAGES_DATA[state.stageNum];
       var link = getStageSiteUrl(state.stageNum);
       var qr = "https://quickchart.io/qr?size=300&dark=1A4B82&light=FFFFFF&margin=2&text=" + encodeURIComponent(link);
-      document.getElementById("singleQrTitle").textContent = st.name.ar;
+      document.getElementById("singleQrTitle").textContent = st.name[getLangKey()] || st.name.ar;
       document.getElementById("singleQrImg").src = qr;
       document.getElementById("singleQrUrl").value = link;
       document.getElementById("singleQrModal").classList.remove("hidden");
@@ -1565,7 +1565,8 @@
             var stAssist = Number(st.assist || 0);
             var status = getStageStatus(stCount, stPct);
 
-            chartLabels.push("م" + st.num);
+            var stagePrefix = (getLangKey() === "en") ? "S" : (getLangKey() === "ms" ? "P" : "م");
+            chartLabels.push(stagePrefix + st.num);
             chartAvgs.push(stCount > 0 ? stAvg : 0);
             chartCounts.push(stCount);
 
@@ -1653,13 +1654,13 @@
                   labels: chartLabels,
                   datasets: [
                     {
-                      label: "متوسط التقييم (من 5)",
+                      label: (getLangKey() === "en") ? "Avg. Rating (out of 5)" : (getLangKey() === "ms" ? "Purata Penilaian (daripada 5)" : "متوسط التقييم (من 5)"),
                       data: chartAvgs,
                       backgroundColor: "#1A4B82",
                       borderRadius: 4
                     },
                     {
-                      label: "عدد الاستبيانات",
+                      label: (getLangKey() === "en") ? "Surveys Count" : (getLangKey() === "ms" ? "Bilangan Soal Selidik" : "عدد الاستبيانات"),
                       data: chartCounts,
                       backgroundColor: "#008B9B",
                       borderRadius: 4
@@ -1790,52 +1791,108 @@
 
       var ADMIN_DICT = {
         "إدارة رموز QR Code للمراحل الـ 13 ومزامنة Google Sheets": {
-          en: "13 Stages QR Code & Live Dashboard",
-          ms: "Pengurusan Kod QR 13 Peringkat & Papan Pemuka"
+          en: "13 Stages QR Code & Google Sheets Sync",
+          ms: "Pengurusan Kod QR 13 Peringkat & Google Sheets"
         },
-        "الملخص الحي للمنظومة": {
-          en: "Live System Summary",
-          ms: "Ringkasan Langsung Sistem"
+        "لوحة مؤشرات قياس تجربة ورضا الحجاج": {
+          en: "Pilgrim Experience & Satisfaction KPI Dashboard",
+          ms: "Papan Pemuka Petunjuk Kepuasan Jemaah"
         },
-        "تحديث": {
-          en: "Refresh",
-          ms: "Kemas Kini"
+        "تحليل أداء مراحل رحلة الحاج الـ 13 (Stages Performance)": {
+          en: "13 Hajj Stages Performance Analysis",
+          ms: "Analisis Prestasi 13 Peringkat Perjalanan Haji"
         },
-        "فتح Google Sheets": {
-          en: "Open Google Sheets",
-          ms: "Buka Google Sheets"
+        "مقارنة متوسط التقييم وعدد الاستبيانات عبر المراحل الـ 13": {
+          en: "Average Rating & Surveys Count Across 13 Stages",
+          ms: "Perbandingan Purata Penilaian & Bilangan Soal Selidik (13 Peringkat)"
         },
-        "إجمالي الردود (اليوم)": {
-          en: "Total Responses (Today)",
-          ms: "Jumlah Maklum Balas (Hari Ini)"
+        "فتح جدول بيانات الاستبيانات": {
+          en: "Open Surveys Google Sheet",
+          ms: "Buka Jadual Data Soal Selidik"
         },
-        "متوسط الرضا": {
-          en: "Average Satisfaction",
-          ms: "Purata Kepuasan"
+        "طباعة رموز QR Code (13)": {
+          en: "Print QR Codes (13)",
+          ms: "Cetak Kod QR (13)"
+        },
+        "جميع رموز QR Code (13)": {
+          en: "All QR Codes (13)",
+          ms: "Semua Kod QR (13)"
+        },
+        "رمز QR Code المستقل للمرحلة": {
+          en: "Stage Standalone QR Code",
+          ms: "Kod QR Khusus Peringkat"
+        },
+        "جارٍ تحديث لوحة المؤشرات...": {
+          en: "Updating KPI dashboard...",
+          ms: "Mengemas kini papan pemuka..."
+        },
+        "المجموع / المتوسط العام": {
+          en: "Total / Overall Average",
+          ms: "Jumlah / Purata Keseluruhan"
+        },
+        "طلبات المساعدة العاجلة": {
+          en: "Urgent Assistance Requests",
+          ms: "Permintaan Bantuan Segera"
         },
         "التقييمات الحرجة (≤ 2.5)": {
           en: "Critical Ratings (≤ 2.5)",
           ms: "Penilaian Kritikal (≤ 2.5)"
         },
+        "اسم مرحلة رحلة الحاج": {
+          en: "Hajj Journey Stage",
+          ms: "Nama Peringkat Haji"
+        },
+        "مزامنة Survey_Logic": {
+          en: "Sync Survey_Logic",
+          ms: "Segerakkan Survey_Logic"
+        },
+        "إجمالي الاستبيانات": {
+          en: "Total Surveys",
+          ms: "Jumlah Soal Selidik"
+        },
+        "جاري المزامنة...": {
+          en: "Syncing...",
+          ms: "Menyegerakkan..."
+        },
+        "متوسط الرضا العام": {
+          en: "Overall Avg. Rating",
+          ms: "Purata Kepuasan Umum"
+        },
         "نسبة الرضا العامة": {
           en: "Overall Satisfaction",
-          ms: "Kepuasan Keseluruhan"
+          ms: "Peratus Kepuasan Umum"
         },
-        "مساعدة خاصة عاجلة": {
-          en: "Urgent Special Assistance",
-          ms: "Bantuan Khas Segera"
-        },
-        "طباعة رموز (13) QR Code": {
-          en: "Print All (13) QR Codes",
-          ms: "Cetak Semua (13) Kod QR"
-        },
-        "لا توجد بيانات": {
-          en: "No data",
-          ms: "Tiada data"
+        "طلبات المساعدة": {
+          en: "Assistance",
+          ms: "Bantuan"
         },
         "جاري التحميل...": {
           en: "Loading...",
           ms: "Memuatkan..."
+        },
+        "لا توجد بيانات": {
+          en: "No Data",
+          ms: "Tiada Data"
+        },
+        "متوسط التقييم": {
+          en: "Avg. Rating",
+          ms: "Purata Penilaian"
+        },
+        "الاستبيانات": {
+          en: "Surveys",
+          ms: "Soal Selidik"
+        },
+        "حالة المرحلة": {
+          en: "Stage Status",
+          ms: "Status Peringkat"
+        },
+        "يحتاج تدخل": {
+          en: "Needs Action",
+          ms: "Perlu Tindakan"
+        },
+        "نسبة الرضا": {
+          en: "Satisfaction %",
+          ms: "Peratus Kepuasan"
         },
         "نسخ الرابط": {
           en: "Copy Link",
@@ -1857,16 +1914,31 @@
           en: "Responses",
           ms: "Maklum Balas"
         },
-        "الرضا": {
-          en: "Satisfaction",
-          ms: "Kepuasan"
-        },
         "مساعدة": {
           en: "Assistance",
           ms: "Bantuan"
+        },
+        "اليوم:": {
+          en: "Today:",
+          ms: "Hari Ini:"
+        },
+        "ممتاز": {
+          en: "Excellent",
+          ms: "Cemerlang"
+        },
+        "متوسط": {
+          en: "Average",
+          ms: "Sederhana"
+        },
+        "تحديث": {
+          en: "Refresh",
+          ms: "Kemas Kini"
+        },
+        "الرضا": {
+          en: "Satisfaction",
+          ms: "Kepuasan"
         }
       };
-
       var SORTED_KEYS = Object.keys(ADMIN_DICT).sort(function(a, b) {
         return b.length - a.length;
       });
