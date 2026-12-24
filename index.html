@@ -1599,10 +1599,12 @@
     }
 
     function openAdminModal() {
-      buildAdminQrCards();
-      document.getElementById("adminModal").classList.remove("hidden");
-      loadAdminLiveSummary();
-    }
+  buildAdminQrCards();
+  document.getElementById("adminModal").classList.remove("hidden");
+  loadAdminLiveSummary();
+  setSurveyAdminLang(currentSurveyLang || 'ar');
+  loadSurveyRecords();
+}
 
     function runSyncSurveyLogic() {
       var btn = document.getElementById("syncLogicBtn");
@@ -2705,6 +2707,8 @@ async function submitNewSurveyRecord(e) {
     alert(t.saveError);
   }
 }
+
+setSurveyAdminLang('ar');
   </script>
 </body>
 </html>
