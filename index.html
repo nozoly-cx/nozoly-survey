@@ -2640,52 +2640,55 @@ function toggleAddSurveyForm() {
   document.getElementById('addSurveyForm').classList.toggle('hidden');
 }
 
-async function surveyAdminPost(payloadObj) {
-  const res = await fetch(SURVEY_API_URL, {
-    method: 'POST',
-    redirect: 'follow',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payloadObj)
-  });
-  const text = await res.text();
-  return JSON.parse(text);
-}
-
-async function loadSurveyRecords() {
+function loadSurveyRecords() {
   const t = SURVEY_ADMIN_I18N[currentSurveyLang];
   const tbody = document.getElementById('surveyRecordsBody');
+  if (!tbody) return;
   tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-500">${t.loading}</td></tr>`;
-  try {
-    const data = await surveyAdminPost({ action: 'getSurveyRecords' });
-    cachedSurveyRecords = (data.ok && data.records) ? data.records : [];
-    if (!cachedSurveyRecords.length) {
-      tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-400">${t.noRecords}</td></tr>`;
-      return;
+
+  callSurveyBackend(
+    'getSurveyRecords',
+    undefined,
+    function (res) {
+      const payload = (res && res.records) ? res : (res && res.data ? res.data : {});
+      cachedSurveyRecords = Array.isArray(payload.records) ? payload.records : [];
+      if (!cachedSurveyRecords.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-400">${t.noRecords}</td></tr>`;
+        return;
+      }
+      applySurveyFilters();
+    },
+    function (err) {
+      console.error('loadSurveyRecords error:', err);
+      tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-red-500">${t.connError}</td></tr>`;
     }
-    applySurveyFilters();
-  } catch (err) {
-    console.error('loadSurveyRecords error:', err);
-    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-red-500">${t.connError}</td></tr>`;
-  }
+  );
 }
 
-async function confirmDeleteSurvey(surveyId) {
+function confirmDeleteSurvey(surveyId) {
   const t = SURVEY_ADMIN_I18N[currentSurveyLang];
   if (!confirm(t.confirmDelete(surveyId))) return;
-  try {
-    const data = await surveyAdminPost({ action: 'deleteSurveyRecord', surveyId });
-    if (data.ok) {
-      loadSurveyRecords();
-      if (typeof loadAdminLiveSummary === 'function') loadAdminLiveSummary();
-    } else {
-      alert(data.error || t.deleteFail);
+
+  callSurveyBackend(
+    'deleteSurveyRecord',
+    { surveyId: surveyId },
+    function (res) {
+      const data = (res && res.ok !== undefined) ? res : (res && res.data ? res.data : {});
+      if (data.ok || res.ok) {
+        loadSurveyRecords();
+        if (typeof loadAdminLiveSummary === 'function') loadAdminLiveSummary();
+      } else {
+        alert(data.error || t.deleteFail);
+      }
+    },
+    function (err) {
+      console.error('deleteSurveyRecord error:', err);
+      alert(t.deleteError);
     }
-  } catch (err) {
-    alert(t.deleteError);
-  }
+  );
 }
 
-async function submitNewSurveyRecord(e) {
+function submitNewSurveyRecord(e) {
   e.preventDefault();
   const t = SURVEY_ADMIN_I18N[currentSurveyLang];
   const form = e.target;
@@ -2693,19 +2696,25 @@ async function submitNewSurveyRecord(e) {
   payload.Language = t.langName;
   ['Q02_Score', 'Q03_Score', 'Q04_Score', 'Q05_Score'].forEach(k => payload[k] = payload.Q01_Score);
 
-  try {
-    const data = await surveyAdminPost({ action: 'addSurveyRecord', payload });
-    if (data.ok) {
-      form.reset();
-      toggleAddSurveyForm();
-      loadSurveyRecords();
-      if (typeof loadAdminLiveSummary === 'function') loadAdminLiveSummary();
-    } else {
-      alert(data.error || t.saveFail);
+  callSurveyBackend(
+    'addSurveyRecord',
+    { payload: payload },
+    function (res) {
+      const data = (res && res.ok !== undefined) ? res : (res && res.data ? res.data : {});
+      if (data.ok || res.ok) {
+        form.reset();
+        toggleAddSurveyForm();
+        loadSurveyRecords();
+        if (typeof loadAdminLiveSummary === 'function') loadAdminLiveSummary();
+      } else {
+        alert(data.error || t.saveFail);
+      }
+    },
+    function (err) {
+      console.error('addSurveyRecord error:', err);
+      alert(t.saveError);
     }
-  } catch (err) {
-    alert(t.saveError);
-  }
+  );
 }
 
 setSurveyAdminLang('ar');
