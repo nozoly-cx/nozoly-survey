@@ -436,54 +436,23 @@
           </div>
         </div>
         <div id="adminDashboardBox"></div>
-        <!-- قسم إدارة سجلات Pilgrim_Surveys (عربي / إنجليزي / ماليزي + فلترة + صفحات) -->
+        <!-- قسم عرض سجلات Pilgrim_Surveys (للعرض والفلترة فقط) -->
 <div id="surveyAdminSection" class="mt-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
   <!-- الشريط العلوي ومبدّل اللغة -->
   <div class="bg-[#1A4B82] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-    <div id="saTitle" class="font-extrabold text-sm">سجل الاستبيانات المباشر (إضافة وحذف)</div>
+    <div id="saTitle" class="font-extrabold text-sm">سجل الاستبيانات المباشر</div>
     <div class="flex flex-wrap items-center gap-2">
       <div class="flex items-center bg-white/15 rounded-lg p-0.5 text-[11px] font-bold">
         <button type="button" onclick="setSurveyAdminLang('ar')" class="sa-lang-btn px-2 py-1 rounded-md bg-white text-[#1A4B82]" data-lang="ar">AR</button>
         <button type="button" onclick="setSurveyAdminLang('en')" class="sa-lang-btn px-2 py-1 rounded-md text-white" data-lang="en">EN</button>
         <button type="button" onclick="setSurveyAdminLang('ms')" class="sa-lang-btn px-2 py-1 rounded-md text-white" data-lang="ms">MS</button>
       </div>
-      <button id="saBtnAdd" type="button" onclick="toggleAddSurveyForm()"
-        class="bg-[#008B9B] hover:bg-[#007482] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
-        + إضافة سجل جديد
-      </button>
       <button id="saBtnRefresh" type="button" onclick="loadSurveyRecords()"
         class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
         تحديث السجل
       </button>
     </div>
   </div>
-
-  <!-- نموذج إضافة سجل سريع -->
-  <form id="addSurveyForm" onsubmit="submitNewSurveyRecord(event)"
-    class="hidden p-4 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-    <input id="saCenter" name="Center_Number" placeholder="رقم المركز" required
-      class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white" />
-    <input id="saGroup" name="Group_Number" placeholder="رقم الفوج" required
-      class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white" />
-    <select id="saNationality" name="Nationality" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
-    <select id="saStage" name="Stage" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
-    <select id="saGender" name="Gender" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
-    <select id="saAge" name="Age_Group" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
-      <option value="18-29">18-29</option>
-      <option value="30-39">30-39</option>
-      <option value="40-49">40-49</option>
-      <option value="50-59">50-59</option>
-      <option value="60-69">60-69</option>
-    </select>
-    <select id="saAssist" name="Needs_Assistance" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
-    <select id="saScore" name="Q01_Score" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
-    <div class="col-span-2 sm:col-span-4 flex justify-end gap-2 mt-1">
-      <button id="saBtnCancel" type="button" onclick="toggleAddSurveyForm()"
-        class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 font-bold">إلغاء</button>
-      <button id="saBtnSave" type="submit"
-        class="px-4 py-1.5 rounded-lg bg-[#1A4B82] text-white font-bold">حفظ في Google Sheets</button>
-    </div>
-  </form>
 
   <!-- شريط الفلترة والبحث -->
   <div class="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2 text-xs">
@@ -508,7 +477,7 @@
     </button>
   </div>
 
-  <!-- جدول عرض السجلات -->
+  <!-- جدول عرض السجلات (7 أعمدة بدون عمود الحذف) -->
   <div class="overflow-x-auto max-h-80">
     <table id="saTable" class="w-full text-right text-xs border-collapse">
       <thead class="bg-slate-100 text-slate-700 sticky top-0">
@@ -520,16 +489,15 @@
           <th id="thStage" class="px-3 py-2">المرحلة</th>
           <th id="thAssist" class="px-3 py-2">المساعدة</th>
           <th id="thScore" class="px-3 py-2">التقييم</th>
-          <th id="thAction" class="px-3 py-2 text-center">إجراء</th>
         </tr>
       </thead>
       <tbody id="surveyRecordsBody" class="divide-y divide-slate-100">
-        <tr><td colspan="8" class="text-center py-4 text-slate-400">اضغط «تحديث السجل» لتحميل البيانات</td></tr>
+        <tr><td colspan="7" class="text-center py-4 text-slate-400">اضغط «تحديث السجل» لتحميل البيانات</td></tr>
       </tbody>
     </table>
   </div>
 
-  <!-- شريط التنقل بين الصفحات (Pagination) -->
+  <!-- شريط التنقل بين الصفحات -->
   <div id="saPaginationBar" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
     <div id="saPageInfo" class="text-slate-600 font-semibold">صفحة 1 من 1</div>
     <div class="flex items-center gap-1.5">
@@ -2483,60 +2451,111 @@ function setSurveyAdminLang(lang) {
     btn.className = `sa-lang-btn px-2 py-1 rounded-md ${active ? 'bg-white text-[#1A4B82]' : 'text-white'}`;
   });
 
-  document.getElementById('saTitle').textContent = t.title;
-  document.getElementById('saBtnAdd').textContent = t.btnAdd;
+  document.getElementById('saTitle').textContent = t.title.replace('(إضافة وحذف)', '').replace('(Add & Delete)', '').replace('(Tambah & Padam)', '').trim();
   document.getElementById('saBtnRefresh').textContent = t.btnRefresh;
-  document.getElementById('saBtnCancel').textContent = t.btnCancel;
-  document.getElementById('saBtnSave').textContent = t.btnSave;
-  document.getElementById('saCenter').placeholder = t.phCenter;
-  document.getElementById('saGroup').placeholder = t.phGroup;
 
-  ['thId','thDate','thCenter','thNat','thStage','thAssist','thScore','thAction']
-    .forEach(id => document.getElementById(id).textContent = t[id]);
-
-  // تعبئة قوائم نموذج الإضافة (تحفظ القيمة بالعربية لتوحيد معادلات الشيت)
-  document.getElementById('saNationality').innerHTML = t.nat.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
-  document.getElementById('saGender').innerHTML = t.gender.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
-  document.getElementById('saAssist').innerHTML =
-    `<option value="لا">${t.noAssist}</option><option value="نعم">${t.yesAssist}</option>`;
-  document.getElementById('saScore').innerHTML =
-    [5,4,3,2,1].map(n => `<option value="${n}">${t.scoreLabel(n)}</option>`).join('');
-  document.getElementById('saStage').innerHTML =
-    Object.entries(t.stages).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  ['thId','thDate','thCenter','thNat','thStage','thAssist','thScore']
+    .forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = t[id];
+    });
 
   updateFilterDropdowns();
   renderSurveyRecords();
 }
 
-function updateFilterDropdowns() {
+// فلترة ذكية تتجاهل المسافات وتدعم رقم المرحلة أو النص العربي/الإنجليزي/الماليزي
+function applySurveyFilters() {
+  const stage = document.getElementById('saFilterStage').value.trim();
+  const nat = document.getElementById('saFilterNat').value.trim();
+  const assist = document.getElementById('saFilterAssist').value.trim();
+  const q = document.getElementById('saSearchInput').value.trim().toLowerCase();
+
+  filteredSurveyRecords = cachedSurveyRecords.filter(r => {
+    // مطابقة المرحلة (سواء كان المخزّن "7" أو "مرحلة 7: عرفة")
+    if (stage) {
+      const rStageNum = String(r.Stage || '').replace(/\D+/g, '');
+      const rStageName = String(r.Stage_Name || '').trim();
+      if (rStageNum !== stage && !rStageName.includes(stage)) return false;
+    }
+
+    // مطابقة الجنسية (مع معالجة المسافات والاختلافات)
+    if (nat) {
+      const rNat = String(r.Nationality || '').trim().toLowerCase();
+      if (nat === 'ماليزي' && !(rNat.includes('ماليز') || rNat.includes('malay'))) return false;
+      if (nat === 'أخرى' && (rNat.includes('ماليز') || rNat.includes('malay'))) return false;
+    }
+
+    // مطابقة حالة المساعدة (نعم / لا / Yes / No)
+    if (assist) {
+      const rAssist = String(r.Needs_Assistance || '').trim().toLowerCase();
+      const isYes = rAssist.includes('نعم') || rAssist === 'yes' || rAssist === 'ya';
+      if (assist === 'نعم' && !isYes) return false;
+      if (assist === 'لا' && isYes) return false;
+    }
+
+    // البحث السريع بالمعرف أو رقم المركز أو الفوج أو الجنسية
+    if (q) {
+      const text = `${r.Survey_ID || ''} ${r.Center_Number || ''} ${r.Group_Number || ''} ${r.Nationality || ''} ${r.Stage_Name || ''}`.toLowerCase();
+      if (!text.includes(q)) return false;
+    }
+    return true;
+  });
+
+  currentSurveyPage = 1;
+  renderSurveyRecords();
+}
+
+function renderSurveyRecords() {
   const t = SURVEY_ADMIN_I18N[currentSurveyLang];
-  const prevStage = document.getElementById('saFilterStage').value;
-  const prevNat = document.getElementById('saFilterNat').value;
-  const prevAssist = document.getElementById('saFilterAssist').value;
+  const tbody = document.getElementById('surveyRecordsBody');
 
-  document.getElementById('saFilterStage').innerHTML =
-    `<option value="">${t.allStages}</option>` +
-    Object.entries(t.stages).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  if (!cachedSurveyRecords.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-slate-400">${t.emptyHint}</td></tr>`;
+    document.getElementById('saPageInfo').textContent = t.pageInfo(1, 1, 0);
+    document.getElementById('saPrevPage').disabled = true;
+    document.getElementById('saNextPage').disabled = true;
+    return;
+  }
 
-  document.getElementById('saFilterNat').innerHTML =
-    `<option value="">${t.allNat}</option>` +
-    t.nat.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+  if (!filteredSurveyRecords.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-slate-400">${t.noMatch}</td></tr>`;
+    document.getElementById('saPageInfo').textContent = t.pageInfo(1, 1, 0);
+    document.getElementById('saPrevPage').disabled = true;
+    document.getElementById('saNextPage').disabled = true;
+    return;
+  }
 
-  document.getElementById('saFilterAssist').innerHTML =
-    `<option value="">${t.allAssist}</option>` +
-    `<option value="نعم">${t.yesShort}</option>` +
-    `<option value="لا">${t.noShort}</option>`;
+  const totalPages = Math.max(1, Math.ceil(filteredSurveyRecords.length / surveyPageSize));
+  if (currentSurveyPage > totalPages) currentSurveyPage = totalPages;
 
-  document.getElementById('saFilterStage').value = prevStage;
-  document.getElementById('saFilterNat').value = prevNat;
-  document.getElementById('saFilterAssist').value = prevAssist;
+  const start = (currentSurveyPage - 1) * surveyPageSize;
+  const pageItems = filteredSurveyRecords.slice(start, start + surveyPageSize);
 
-  document.getElementById('saSearchInput').placeholder = t.searchPh;
-  document.getElementById('saBtnResetFilter').textContent = t.reset;
-  document.getElementById('saPrevPage').textContent = t.prev;
-  document.getElementById('saNextPage').textContent = t.next;
-  document.getElementById('saPageSize').innerHTML =
-    [5, 10, 20].map(n => `<option value="${n}" ${n === surveyPageSize ? 'selected' : ''}>${t.perPage(n)}</option>`).join('');
+  tbody.innerHTML = pageItems.map(r => {
+    const rAssist = String(r.Needs_Assistance || '').trim().toLowerCase();
+    const isYes = rAssist.includes('نعم') || rAssist === 'yes' || rAssist === 'ya';
+    const assistText = isYes ? t.yesShort : t.noShort;
+    const stageText = t.stages[r.Stage] || r.Stage_Name || (r.Stage || '-');
+    return `
+      <tr class="hover:bg-slate-50">
+        <td class="px-3 py-2 font-mono text-[11px] font-bold text-[#1A4B82]">${r.Survey_ID || '-'}</td>
+        <td class="px-3 py-2 whitespace-nowrap">${r.Submission_Date || '-'}</td>
+        <td class="px-3 py-2">${r.Center_Number || '-'} / ${r.Group_Number || '-'}</td>
+        <td class="px-3 py-2">${r.Nationality || '-'}</td>
+        <td class="px-3 py-2">${stageText}</td>
+        <td class="px-3 py-2">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isYes ? 'bg-red-100 text-red-700' : 'bg-emerald-50 text-emerald-700'}">
+            ${assistText}
+          </span>
+        </td>
+        <td class="px-3 py-2 font-bold">${r.Q01_Score || '-'} / 5</td>
+      </tr>`;
+  }).join('');
+
+  document.getElementById('saPageInfo').textContent = t.pageInfo(currentSurveyPage, totalPages, filteredSurveyRecords.length);
+  document.getElementById('saPrevPage').disabled = currentSurveyPage <= 1;
+  document.getElementById('saNextPage').disabled = currentSurveyPage >= totalPages;
 }
 
 function applySurveyFilters() {
