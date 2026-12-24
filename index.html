@@ -436,6 +436,120 @@
           </div>
         </div>
         <div id="adminDashboardBox"></div>
+        <!-- قسم إدارة سجلات Pilgrim_Surveys (عربي / إنجليزي / ماليزي + فلترة + صفحات) -->
+<div id="surveyAdminSection" class="mt-5 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+  <!-- الشريط العلوي ومبدّل اللغة -->
+  <div class="bg-[#1A4B82] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div id="saTitle" class="font-extrabold text-sm">سجل الاستبيانات المباشر (إضافة وحذف)</div>
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center bg-white/15 rounded-lg p-0.5 text-[11px] font-bold">
+        <button type="button" onclick="setSurveyAdminLang('ar')" class="sa-lang-btn px-2 py-1 rounded-md bg-white text-[#1A4B82]" data-lang="ar">AR</button>
+        <button type="button" onclick="setSurveyAdminLang('en')" class="sa-lang-btn px-2 py-1 rounded-md text-white" data-lang="en">EN</button>
+        <button type="button" onclick="setSurveyAdminLang('ms')" class="sa-lang-btn px-2 py-1 rounded-md text-white" data-lang="ms">MS</button>
+      </div>
+      <button id="saBtnAdd" type="button" onclick="toggleAddSurveyForm()"
+        class="bg-[#008B9B] hover:bg-[#007482] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+        + إضافة سجل جديد
+      </button>
+      <button id="saBtnRefresh" type="button" onclick="loadSurveyRecords()"
+        class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+        تحديث السجل
+      </button>
+    </div>
+  </div>
+
+  <!-- نموذج إضافة سجل سريع -->
+  <form id="addSurveyForm" onsubmit="submitNewSurveyRecord(event)"
+    class="hidden p-4 bg-slate-50 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+    <input id="saCenter" name="Center_Number" placeholder="رقم المركز" required
+      class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white" />
+    <input id="saGroup" name="Group_Number" placeholder="رقم الفوج" required
+      class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white" />
+    <select id="saNationality" name="Nationality" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
+    <select id="saStage" name="Stage" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
+    <select id="saGender" name="Gender" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
+    <select id="saAge" name="Age_Group" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+      <option value="18-29">18-29</option>
+      <option value="30-39">30-39</option>
+      <option value="40-49">40-49</option>
+      <option value="50-59">50-59</option>
+      <option value="60-69">60-69</option>
+    </select>
+    <select id="saAssist" name="Needs_Assistance" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
+    <select id="saScore" name="Q01_Score" class="border border-slate-300 rounded-lg px-2.5 py-2 bg-white"></select>
+    <div class="col-span-2 sm:col-span-4 flex justify-end gap-2 mt-1">
+      <button id="saBtnCancel" type="button" onclick="toggleAddSurveyForm()"
+        class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 font-bold">إلغاء</button>
+      <button id="saBtnSave" type="submit"
+        class="px-4 py-1.5 rounded-lg bg-[#1A4B82] text-white font-bold">حفظ في Google Sheets</button>
+    </div>
+  </form>
+
+  <!-- شريط الفلترة والبحث -->
+  <div class="p-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2 text-xs">
+    <select id="saFilterStage" onchange="applySurveyFilters()"
+      class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+      <option value="">كل المراحل</option>
+    </select>
+    <select id="saFilterNat" onchange="applySurveyFilters()"
+      class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+      <option value="">كل الجنسيات</option>
+    </select>
+    <select id="saFilterAssist" onchange="applySurveyFilters()"
+      class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+      <option value="">كل الحالات</option>
+    </select>
+    <input id="saSearchInput" oninput="applySurveyFilters()" type="text"
+      placeholder="بحث بالمعرف أو رقم المركز..."
+      class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white flex-1 min-w-[160px]" />
+    <button id="saBtnResetFilter" type="button" onclick="resetSurveyFilters()"
+      class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold">
+      إعادة ضبط
+    </button>
+  </div>
+
+  <!-- جدول عرض السجلات -->
+  <div class="overflow-x-auto max-h-80">
+    <table id="saTable" class="w-full text-right text-xs border-collapse">
+      <thead class="bg-slate-100 text-slate-700 sticky top-0">
+        <tr>
+          <th id="thId" class="px-3 py-2">المعرف</th>
+          <th id="thDate" class="px-3 py-2">التاريخ</th>
+          <th id="thCenter" class="px-3 py-2">المركز / الفوج</th>
+          <th id="thNat" class="px-3 py-2">الجنسية</th>
+          <th id="thStage" class="px-3 py-2">المرحلة</th>
+          <th id="thAssist" class="px-3 py-2">المساعدة</th>
+          <th id="thScore" class="px-3 py-2">التقييم</th>
+          <th id="thAction" class="px-3 py-2 text-center">إجراء</th>
+        </tr>
+      </thead>
+      <tbody id="surveyRecordsBody" class="divide-y divide-slate-100">
+        <tr><td colspan="8" class="text-center py-4 text-slate-400">اضغط «تحديث السجل» لتحميل البيانات</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- شريط التنقل بين الصفحات (Pagination) -->
+  <div id="saPaginationBar" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div id="saPageInfo" class="text-slate-600 font-semibold">صفحة 1 من 1</div>
+    <div class="flex items-center gap-1.5">
+      <select id="saPageSize" onchange="changeSurveyPageSize()"
+        class="border border-slate-300 rounded-lg px-2 py-1 bg-white">
+        <option value="5">5 / صفحة</option>
+        <option value="10" selected>10 / صفحة</option>
+        <option value="20">20 / صفحة</option>
+      </select>
+      <button id="saPrevPage" type="button" onclick="goToSurveyPage(currentSurveyPage - 1)"
+        class="px-3 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold disabled:opacity-40">
+        السابق
+      </button>
+      <button id="saNextPage" type="button" onclick="goToSurveyPage(currentSurveyPage + 1)"
+        class="px-3 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-bold disabled:opacity-40">
+        التالي
+      </button>
+    </div>
+  </div>
+</div>
       </div>
 
       <div class="flex flex-wrap gap-2 mb-4">
@@ -2197,6 +2311,376 @@
         return win;
       };
     })();
+    const SURVEY_API_URL = 'WEB_APP_URL';
+let currentSurveyLang = 'ar';
+let cachedSurveyRecords = [];
+let filteredSurveyRecords = [];
+let currentSurveyPage = 1;
+let surveyPageSize = 10;
+
+const SURVEY_ADMIN_I18N = {
+  ar: {
+    dir: 'rtl',
+    langName: 'العربية',
+    title: 'سجل الاستبيانات المباشر (إضافة وحذف)',
+    btnAdd: '+ إضافة سجل جديد',
+    btnRefresh: 'تحديث السجل',
+    btnCancel: 'إلغاء',
+    btnSave: 'حفظ في Google Sheets',
+    btnDelete: 'حذف',
+    phCenter: 'رقم المركز',
+    phGroup: 'رقم الفوج',
+    thId: 'المعرف', thDate: 'التاريخ', thCenter: 'المركز / الفوج',
+    thNat: 'الجنسية', thStage: 'المرحلة', thAssist: 'المساعدة',
+    thScore: 'التقييم', thAction: 'إجراء',
+    emptyHint: 'اضغط «تحديث السجل» لتحميل البيانات',
+    loading: 'جارٍ تحميل السجلات...',
+    noRecords: 'لا توجد سجلات حالياً',
+    noMatch: 'لا توجد سجلات مطابقة للفلتر الحالي',
+    connError: 'تعذّر الاتصال بالخادم',
+    confirmDelete: id => `هل أنت متأكد من حذف السجل رقم ${id} نهائياً من Google Sheets؟`,
+    deleteFail: 'تعذّر حذف السجل',
+    deleteError: 'حدث خطأ أثناء الحذف',
+    saveFail: 'تعذّر إضافة السجل',
+    saveError: 'حدث خطأ أثناء الحفظ',
+    scoreLabel: n => `تقييم ${n} / 5`,
+    yesAssist: 'نعم (طلب مساعدة)', noAssist: 'لا يحتاج مساعدة',
+    yesShort: 'نعم', noShort: 'لا',
+    allStages: 'كل المراحل', allNat: 'كل الجنسيات', allAssist: 'كل الحالات',
+    searchPh: 'بحث بالمعرف أو رقم المركز...', reset: 'إعادة ضبط',
+    prev: 'السابق', next: 'التالي', perPage: n => `${n} / صفحة`,
+    pageInfo: (p, total, count) => `صفحة ${p} من ${total} (${count} سجل)`,
+    nat: [{ v: 'ماليزي', t: 'ماليزي' }, { v: 'أخرى', t: 'أخرى' }],
+    gender: [{ v: 'ذكر', t: 'ذكر' }, { v: 'أنثى', t: 'أنثى' }],
+    stages: {
+      1: 'مرحلة 1: قبل السفر والاستعداد', 3: 'مرحلة 3: النقل إلى السكن',
+      7: 'مرحلة 7: عرفة', 8: 'مرحلة 8: المبيت بمزدلفة',
+      9: 'مرحلة 9: يوم النحر', 10: 'مرحلة 10: طواف الإفاضة وسعي الحج',
+      11: 'مرحلة 11: أيام التشريق والجمرات', 12: 'مرحلة 12: طواف الوداع'
+    }
+  },
+  en: {
+    dir: 'ltr',
+    langName: 'English',
+    title: 'Live Survey Records (Add & Delete)',
+    btnAdd: '+ Add Record',
+    btnRefresh: 'Refresh',
+    btnCancel: 'Cancel',
+    btnSave: 'Save to Google Sheets',
+    btnDelete: 'Delete',
+    phCenter: 'Center No.',
+    phGroup: 'Group No.',
+    thId: 'ID', thDate: 'Date', thCenter: 'Center / Group',
+    thNat: 'Nationality', thStage: 'Stage', thAssist: 'Assistance',
+    thScore: 'Score', thAction: 'Action',
+    emptyHint: 'Click "Refresh" to load records',
+    loading: 'Loading records...',
+    noRecords: 'No records found',
+    noMatch: 'No records match the current filter',
+    connError: 'Failed to connect to server',
+    confirmDelete: id => `Are you sure you want to permanently delete record ${id} from Google Sheets?`,
+    deleteFail: 'Failed to delete record',
+    deleteError: 'An error occurred while deleting',
+    saveFail: 'Failed to add record',
+    saveError: 'An error occurred while saving',
+    scoreLabel: n => `Score ${n} / 5`,
+    yesAssist: 'Yes (Needs Assistance)', noAssist: 'No Assistance Needed',
+    yesShort: 'Yes', noShort: 'No',
+    allStages: 'All Stages', allNat: 'All Nationalities', allAssist: 'All Statuses',
+    searchPh: 'Search ID or Center...', reset: 'Reset',
+    prev: 'Previous', next: 'Next', perPage: n => `${n} / page`,
+    pageInfo: (p, total, count) => `Page ${p} of ${total} (${count} records)`,
+    nat: [{ v: 'ماليزي', t: 'Malaysian' }, { v: 'أخرى', t: 'Other' }],
+    gender: [{ v: 'ذكر', t: 'Male' }, { v: 'أنثى', t: 'Female' }],
+    stages: {
+      1: 'Stage 1: Pre-Departure & Readiness', 3: 'Stage 3: Transfer to Accommodation',
+      7: 'Stage 7: Arafat', 8: 'Stage 8: Muzdalifah',
+      9: 'Stage 9: Day of Nahr', 10: 'Stage 10: Tawaf Al-Ifadah & Sa’i',
+      11: 'Stage 11: Days of Tashreeq & Jamarat', 12: 'Stage 12: Farewell Tawaf'
+    }
+  },
+  ms: {
+    dir: 'ltr',
+    langName: 'Bahasa Melayu',
+    title: 'Rekod Tinjauan Langsung (Tambah & Padam)',
+    btnAdd: '+ Tambah Rekod',
+    btnRefresh: 'Muat Semula',
+    btnCancel: 'Batal',
+    btnSave: 'Simpan ke Google Sheets',
+    btnDelete: 'Padam',
+    phCenter: 'No. Pusat',
+    phGroup: 'No. Kumpulan',
+    thId: 'ID', thDate: 'Tarikh', thCenter: 'Pusat / Kumpulan',
+    thNat: 'Warganegara', thStage: 'Peringkat', thAssist: 'Bantuan',
+    thScore: 'Skor', thAction: 'Tindakan',
+    emptyHint: 'Tekan "Muat Semula" untuk memuatkan rekod',
+    loading: 'Sedang memuatkan rekod...',
+    noRecords: 'Tiada rekod buat masa ini',
+    noMatch: 'Tiada rekod sepadan dengan penapis semasa',
+    connError: 'Gagal menyambung ke pelayan',
+    confirmDelete: id => `Adakah anda pasti mahu memadam rekod ${id} secara kekal daripada Google Sheets?`,
+    deleteFail: 'Gagal memadam rekod',
+    deleteError: 'Ralat berlaku semasa memadam',
+    saveFail: 'Gagal menambah rekod',
+    saveError: 'Ralat berlaku semasa menyimpan',
+    scoreLabel: n => `Skor ${n} / 5`,
+    yesAssist: 'Ya (Perlukan Bantuan)', noAssist: 'Tidak Perlu Bantuan',
+    yesShort: 'Ya', noShort: 'Tidak',
+    allStages: 'Semua Peringkat', allNat: 'Semua Warganegara', allAssist: 'Semua Status',
+    searchPh: 'Cari ID atau Pusat...', reset: 'Set Semula',
+    prev: 'Sebelumnya', next: 'Seterusnya', perPage: n => `${n} / halaman`,
+    pageInfo: (p, total, count) => `Halaman ${p} daripada ${total} (${count} rekod)`,
+    nat: [{ v: 'ماليزي', t: 'Malaysia' }, { v: 'أخرى', t: 'Lain-lain' }],
+    gender: [{ v: 'ذكر', t: 'Lelaki' }, { v: 'أنثى', t: 'Perempuan' }],
+    stages: {
+      1: 'Peringkat 1: Pra-Pelepasan & Persediaan', 3: 'Peringkat 3: Pengangkutan ke Penginapan',
+      7: 'Peringkat 7: Arafah', 8: 'Peringkat 8: Muzdalifah',
+      9: 'Peringkat 9: Hari Nahar', 10: 'Peringkat 10: Tawaf Ifadah & Sa’i',
+      11: 'Peringkat 11: Hari Tasyrik & Jamrah', 12: 'Peringkat 12: Tawaf Wada’'
+    }
+  }
+};
+
+function setSurveyAdminLang(lang) {
+  currentSurveyLang = SURVEY_ADMIN_I18N[lang] ? lang : 'ar';
+  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
+
+  document.getElementById('surveyAdminSection').setAttribute('dir', t.dir);
+  document.getElementById('saTable').className =
+    `w-full text-xs border-collapse ${t.dir === 'rtl' ? 'text-right' : 'text-left'}`;
+
+  document.querySelectorAll('.sa-lang-btn').forEach(btn => {
+    const active = btn.dataset.lang === currentSurveyLang;
+    btn.className = `sa-lang-btn px-2 py-1 rounded-md ${active ? 'bg-white text-[#1A4B82]' : 'text-white'}`;
+  });
+
+  document.getElementById('saTitle').textContent = t.title;
+  document.getElementById('saBtnAdd').textContent = t.btnAdd;
+  document.getElementById('saBtnRefresh').textContent = t.btnRefresh;
+  document.getElementById('saBtnCancel').textContent = t.btnCancel;
+  document.getElementById('saBtnSave').textContent = t.btnSave;
+  document.getElementById('saCenter').placeholder = t.phCenter;
+  document.getElementById('saGroup').placeholder = t.phGroup;
+
+  ['thId','thDate','thCenter','thNat','thStage','thAssist','thScore','thAction']
+    .forEach(id => document.getElementById(id).textContent = t[id]);
+
+  // تعبئة قوائم نموذج الإضافة (تحفظ القيمة بالعربية لتوحيد معادلات الشيت)
+  document.getElementById('saNationality').innerHTML = t.nat.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+  document.getElementById('saGender').innerHTML = t.gender.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+  document.getElementById('saAssist').innerHTML =
+    `<option value="لا">${t.noAssist}</option><option value="نعم">${t.yesAssist}</option>`;
+  document.getElementById('saScore').innerHTML =
+    [5,4,3,2,1].map(n => `<option value="${n}">${t.scoreLabel(n)}</option>`).join('');
+  document.getElementById('saStage').innerHTML =
+    Object.entries(t.stages).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+  updateFilterDropdowns();
+  renderSurveyRecords();
+}
+
+function updateFilterDropdowns() {
+  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
+  const prevStage = document.getElementById('saFilterStage').value;
+  const prevNat = document.getElementById('saFilterNat').value;
+  const prevAssist = document.getElementById('saFilterAssist').value;
+
+  document.getElementById('saFilterStage').innerHTML =
+    `<option value="">${t.allStages}</option>` +
+    Object.entries(t.stages).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+  document.getElementById('saFilterNat').innerHTML =
+    `<option value="">${t.allNat}</option>` +
+    t.nat.map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+
+  document.getElementById('saFilterAssist').innerHTML =
+    `<option value="">${t.allAssist}</option>` +
+    `<option value="نعم">${t.yesShort}</option>` +
+    `<option value="لا">${t.noShort}</option>`;
+
+  document.getElementById('saFilterStage').value = prevStage;
+  document.getElementById('saFilterNat').value = prevNat;
+  document.getElementById('saFilterAssist').value = prevAssist;
+
+  document.getElementById('saSearchInput').placeholder = t.searchPh;
+  document.getElementById('saBtnResetFilter').textContent = t.reset;
+  document.getElementById('saPrevPage').textContent = t.prev;
+  document.getElementById('saNextPage').textContent = t.next;
+  document.getElementById('saPageSize').innerHTML =
+    [5, 10, 20].map(n => `<option value="${n}" ${n === surveyPageSize ? 'selected' : ''}>${t.perPage(n)}</option>`).join('');
+}
+
+function applySurveyFilters() {
+  const stage = document.getElementById('saFilterStage').value;
+  const nat = document.getElementById('saFilterNat').value;
+  const assist = document.getElementById('saFilterAssist').value;
+  const q = document.getElementById('saSearchInput').value.trim().toLowerCase();
+
+  filteredSurveyRecords = cachedSurveyRecords.filter(r => {
+    if (stage && String(r.Stage) !== stage) return false;
+    if (nat && r.Nationality !== nat) return false;
+    if (assist && r.Needs_Assistance !== assist) return false;
+    if (q) {
+      const text = `${r.Survey_ID || ''} ${r.Center_Number || ''} ${r.Group_Number || ''}`.toLowerCase();
+      if (!text.includes(q)) return false;
+    }
+    return true;
+  });
+
+  currentSurveyPage = 1;
+  renderSurveyRecords();
+}
+
+function resetSurveyFilters() {
+  document.getElementById('saFilterStage').value = '';
+  document.getElementById('saFilterNat').value = '';
+  document.getElementById('saFilterAssist').value = '';
+  document.getElementById('saSearchInput').value = '';
+  applySurveyFilters();
+}
+
+function changeSurveyPageSize() {
+  surveyPageSize = parseInt(document.getElementById('saPageSize').value, 10) || 10;
+  currentSurveyPage = 1;
+  renderSurveyRecords();
+}
+
+function goToSurveyPage(page) {
+  const totalPages = Math.max(1, Math.ceil(filteredSurveyRecords.length / surveyPageSize));
+  currentSurveyPage = Math.min(Math.max(1, page), totalPages);
+  renderSurveyRecords();
+}
+
+function renderSurveyRecords() {
+  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
+  const tbody = document.getElementById('surveyRecordsBody');
+
+  if (!cachedSurveyRecords.length) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-400">${t.emptyHint}</td></tr>`;
+    document.getElementById('saPageInfo').textContent = t.pageInfo(1, 1, 0);
+    document.getElementById('saPrevPage').disabled = true;
+    document.getElementById('saNextPage').disabled = true;
+    return;
+  }
+
+  if (!filteredSurveyRecords.length) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-400">${t.noMatch}</td></tr>`;
+    document.getElementById('saPageInfo').textContent = t.pageInfo(1, 1, 0);
+    document.getElementById('saPrevPage').disabled = true;
+    document.getElementById('saNextPage').disabled = true;
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(filteredSurveyRecords.length / surveyPageSize));
+  if (currentSurveyPage > totalPages) currentSurveyPage = totalPages;
+
+  const start = (currentSurveyPage - 1) * surveyPageSize;
+  const pageItems = filteredSurveyRecords.slice(start, start + surveyPageSize);
+
+  tbody.innerHTML = pageItems.map(r => {
+    const assistText = r.Needs_Assistance === 'نعم' ? t.yesShort : t.noShort;
+    const stageText = t.stages[r.Stage] || r.Stage_Name || (r.Stage || '-');
+    return `
+      <tr class="hover:bg-slate-50">
+        <td class="px-3 py-2 font-mono text-[11px] font-bold text-[#1A4B82]">${r.Survey_ID || '-'}</td>
+        <td class="px-3 py-2 whitespace-nowrap">${r.Submission_Date || '-'}</td>
+        <td class="px-3 py-2">${r.Center_Number || '-'} / ${r.Group_Number || '-'}</td>
+        <td class="px-3 py-2">${r.Nationality || '-'}</td>
+        <td class="px-3 py-2">${stageText}</td>
+        <td class="px-3 py-2">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.Needs_Assistance === 'نعم' ? 'bg-red-100 text-red-700' : 'bg-emerald-50 text-emerald-700'}">
+            ${assistText}
+          </span>
+        </td>
+        <td class="px-3 py-2 font-bold">${r.Q01_Score || '-'} / 5</td>
+        <td class="px-3 py-2 text-center">
+          <button type="button" onclick="confirmDeleteSurvey('${r.Survey_ID}')"
+            class="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-2.5 py-1 rounded-lg font-bold text-[11px]">
+            ${t.btnDelete}
+          </button>
+        </td>
+      </tr>`;
+  }).join('');
+
+  document.getElementById('saPageInfo').textContent = t.pageInfo(currentSurveyPage, totalPages, filteredSurveyRecords.length);
+  document.getElementById('saPrevPage').disabled = currentSurveyPage <= 1;
+  document.getElementById('saNextPage').disabled = currentSurveyPage >= totalPages;
+}
+
+function toggleAddSurveyForm() {
+  document.getElementById('addSurveyForm').classList.toggle('hidden');
+}
+
+async function loadSurveyRecords() {
+  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
+  const tbody = document.getElementById('surveyRecordsBody');
+  tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-500">${t.loading}</td></tr>`;
+  try {
+    const res = await fetch(SURVEY_API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'getSurveyRecords' })
+    });
+    const data = await res.json();
+    cachedSurveyRecords = (data.ok && data.records) ? data.records : [];
+    if (!cachedSurveyRecords.length) {
+      tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-400">${t.noRecords}</td></tr>`;
+      return;
+    }
+    applySurveyFilters();
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-red-500">${t.connError}</td></tr>`;
+  }
+}
+
+async function confirmDeleteSurvey(surveyId) {
+  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
+  if (!confirm(t.confirmDelete(surveyId))) return;
+  try {
+    const res = await fetch(SURVEY_API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'deleteSurveyRecord', surveyId })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      loadSurveyRecords();
+      if (typeof loadSurveyDashboard === 'function') loadSurveyDashboard();
+    } else {
+      alert(data.error || t.deleteFail);
+    }
+  } catch (err) {
+    alert(t.deleteError);
+  }
+}
+
+async function submitNewSurveyRecord(e) {
+  e.preventDefault();
+  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
+  const form = e.target;
+  const payload = Object.fromEntries(new FormData(form).entries());
+  payload.Language = t.langName;
+  ['Q02_Score', 'Q03_Score', 'Q04_Score', 'Q05_Score'].forEach(k => payload[k] = payload.Q01_Score);
+
+  try {
+    const res = await fetch(SURVEY_API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'addSurveyRecord', payload })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      form.reset();
+      toggleAddSurveyForm();
+      loadSurveyRecords();
+      if (typeof loadSurveyDashboard === 'function') loadSurveyDashboard();
+    } else {
+      alert(data.error || t.saveFail);
+    }
+  } catch (err) {
+    alert(t.saveError);
+  }
+}
+
+// تهيئة اللغة الافتراضية عند تحميل الصفحة
+setSurveyAdminLang('ar');
   </script>
 </body>
 </html>
