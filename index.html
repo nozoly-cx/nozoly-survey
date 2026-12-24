@@ -2609,7 +2609,55 @@ function loadSurveyRecords() {
     }
   );
 }
+function updateFilterDropdowns() {
+  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
+  const stageSel = document.getElementById('saFilterStage');
+  const natSel = document.getElementById('saFilterNat');
+  const assistSel = document.getElementById('saFilterAssist');
+  const searchInp = document.getElementById('saSearchInput');
+  const resetBtn = document.getElementById('saBtnResetFilter');
+  const prevBtn = document.getElementById('saPrevPage');
+  const nextBtn = document.getElementById('saNextPage');
+  const pageSizeSel = document.getElementById('saPageSize');
 
+  if (stageSel) {
+    const prevStage = stageSel.value;
+    const stageOpts = Object.keys(t.stages)
+      .sort((a, b) => Number(a) - Number(b))
+      .map(num => `<option value="${num}">${t.stages[num]}</option>`)
+      .join('');
+    stageSel.innerHTML = `<option value="">${t.allStages || 'كل المراحل'}</option>${stageOpts}`;
+    stageSel.value = prevStage;
+  }
+
+  if (natSel) {
+    const prevNat = natSel.value;
+    natSel.innerHTML =
+      `<option value="">${t.allNats || 'كل الجنسيات'}</option>` +
+      `<option value="ماليزي">${t.natMalay || 'ماليزي'}</option>` +
+      `<option value="أخرى">${t.natOther || 'أخرى'}</option>`;
+    natSel.value = prevNat;
+  }
+
+  if (assistSel) {
+    const prevAssist = assistSel.value;
+    assistSel.innerHTML =
+      `<option value="">${t.allAssist || 'كل الحالات'}</option>` +
+      `<option value="نعم">${t.yesShort || 'نعم'}</option>` +
+      `<option value="لا">${t.noShort || 'لا'}</option>`;
+    assistSel.value = prevAssist;
+  }
+
+  if (searchInp) searchInp.placeholder = t.searchPh || 'بحث بالمعرف أو رقم المركز...';
+  if (resetBtn) resetBtn.textContent = t.reset || 'إعادة ضبط';
+  if (prevBtn) prevBtn.textContent = t.prev || 'السابق';
+  if (nextBtn) nextBtn.textContent = t.next || 'التالي';
+  if (pageSizeSel) {
+    pageSizeSel.innerHTML = [5, 10, 20]
+      .map(n => `<option value="${n}" ${n === surveyPageSize ? 'selected' : ''}>${t.perPage ? t.perPage(n) : `${n} / صفحة`}</option>`)
+      .join('');
+  }
+}
 setSurveyAdminLang('ar');
 </script>
 </body>
