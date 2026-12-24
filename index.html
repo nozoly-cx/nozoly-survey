@@ -2353,11 +2353,20 @@ const SURVEY_ADMIN_I18N = {
     nat: [{ v: 'ماليزي', t: 'ماليزي' }, { v: 'أخرى', t: 'أخرى' }],
     gender: [{ v: 'ذكر', t: 'ذكر' }, { v: 'أنثى', t: 'أنثى' }],
     stages: {
-      1: 'مرحلة 1: قبل السفر والاستعداد', 3: 'مرحلة 3: النقل إلى السكن',
-      7: 'مرحلة 7: عرفة', 8: 'مرحلة 8: المبيت بمزدلفة',
-      9: 'مرحلة 9: يوم النحر', 10: 'مرحلة 10: طواف الإفاضة وسعي الحج',
-      11: 'مرحلة 11: أيام التشريق والجمرات', 12: 'مرحلة 12: طواف الوداع'
-    }
+  1: 'مرحلة 1: قبل السفر والاستعداد',
+  2: 'مرحلة 2: الوصول والاستقبال',
+  3: 'مرحلة 3: النقل إلى السكن',
+  4: 'مرحلة 4: السكن والفنادق',
+  5: 'مرحلة 5: الحرم والطواف',
+  6: 'مرحلة 6: يوم التروية ومنى',
+  7: 'مرحلة 7: عرفة',
+  8: 'مرحلة 8: المبيت بمزدلفة',
+  9: 'مرحلة 9: يوم النحر',
+  10: 'مرحلة 10: طواف الإفاضة وسعي الحج',
+  11: 'مرحلة 11: أيام التشريق والجمرات',
+  12: 'مرحلة 12: طواف الوداع',
+  13: 'مرحلة 13: المغادرة والعودة'
+}
   },
   en: {
     dir: 'ltr',
@@ -2393,11 +2402,20 @@ const SURVEY_ADMIN_I18N = {
     nat: [{ v: 'ماليزي', t: 'Malaysian' }, { v: 'أخرى', t: 'Other' }],
     gender: [{ v: 'ذكر', t: 'Male' }, { v: 'أنثى', t: 'Female' }],
     stages: {
-      1: 'Stage 1: Pre-Departure & Readiness', 3: 'Stage 3: Transfer to Accommodation',
-      7: 'Stage 7: Arafat', 8: 'Stage 8: Muzdalifah',
-      9: 'Stage 9: Day of Nahr', 10: 'Stage 10: Tawaf Al-Ifadah & Sa’i',
-      11: 'Stage 11: Days of Tashreeq & Jamarat', 12: 'Stage 12: Farewell Tawaf'
-    }
+  1: 'Stage 1: Pre-Departure & Readiness',
+  2: 'Stage 2: Arrival & Reception',
+  3: 'Stage 3: Transfer to Accommodation',
+  4: 'Stage 4: Accommodation & Hotels',
+  5: 'Stage 5: Haram & Tawaf',
+  6: 'Stage 6: Tarwiyah Day & Mina',
+  7: 'Stage 7: Arafat',
+  8: 'Stage 8: Muzdalifah',
+  9: 'Stage 9: Day of Nahr',
+  10: 'Stage 10: Tawaf Al-Ifadah & Sa’i',
+  11: 'Stage 11: Days of Tashreeq & Jamarat',
+  12: 'Stage 12: Farewell Tawaf',
+  13: 'Stage 13: Departure & Return'
+}
   },
   ms: {
     dir: 'ltr',
@@ -2433,11 +2451,20 @@ const SURVEY_ADMIN_I18N = {
     nat: [{ v: 'ماليزي', t: 'Malaysia' }, { v: 'أخرى', t: 'Lain-lain' }],
     gender: [{ v: 'ذكر', t: 'Lelaki' }, { v: 'أنثى', t: 'Perempuan' }],
     stages: {
-      1: 'Peringkat 1: Pra-Pelepasan & Persediaan', 3: 'Peringkat 3: Pengangkutan ke Penginapan',
-      7: 'Peringkat 7: Arafah', 8: 'Peringkat 8: Muzdalifah',
-      9: 'Peringkat 9: Hari Nahar', 10: 'Peringkat 10: Tawaf Ifadah & Sa’i',
-      11: 'Peringkat 11: Hari Tasyrik & Jamrah', 12: 'Peringkat 12: Tawaf Wada’'
-    }
+  1: 'Peringkat 1: Pra-Pelepasan & Persediaan',
+  2: 'Peringkat 2: Ketibaan & Sambutan',
+  3: 'Peringkat 3: Pengangkutan ke Penginapan',
+  4: 'Peringkat 4: Penginapan & Hotel',
+  5: 'Peringkat 5: Masjidil Haram & Tawaf',
+  6: 'Peringkat 6: Hari Tarwiyah & Mina',
+  7: 'Peringkat 7: Arafah',
+  8: 'Peringkat 8: Muzdalifah',
+  9: 'Peringkat 9: Hari Nahar',
+  10: 'Peringkat 10: Tawaf Ifadah & Sa’i',
+  11: 'Peringkat 11: Hari Tasyrik & Jamrah',
+  12: 'Peringkat 12: Tawaf Wada’',
+  13: 'Peringkat 13: Pelepasan & Kepulangan'
+}
   }
 };
 
@@ -2611,16 +2638,23 @@ function toggleAddSurveyForm() {
   document.getElementById('addSurveyForm').classList.toggle('hidden');
 }
 
+async function surveyAdminPost(payloadObj) {
+  const res = await fetch(SURVEY_API_URL, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payloadObj)
+  });
+  const text = await res.text();
+  return JSON.parse(text);
+}
+
 async function loadSurveyRecords() {
   const t = SURVEY_ADMIN_I18N[currentSurveyLang];
   const tbody = document.getElementById('surveyRecordsBody');
   tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-500">${t.loading}</td></tr>`;
   try {
-    const res = await fetch(SURVEY_API_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'getSurveyRecords' })
-    });
-    const data = await res.json();
+    const data = await surveyAdminPost({ action: 'getSurveyRecords' });
     cachedSurveyRecords = (data.ok && data.records) ? data.records : [];
     if (!cachedSurveyRecords.length) {
       tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-400">${t.noRecords}</td></tr>`;
@@ -2628,6 +2662,7 @@ async function loadSurveyRecords() {
     }
     applySurveyFilters();
   } catch (err) {
+    console.error('loadSurveyRecords error:', err);
     tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-red-500">${t.connError}</td></tr>`;
   }
 }
@@ -2636,14 +2671,10 @@ async function confirmDeleteSurvey(surveyId) {
   const t = SURVEY_ADMIN_I18N[currentSurveyLang];
   if (!confirm(t.confirmDelete(surveyId))) return;
   try {
-    const res = await fetch(SURVEY_API_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'deleteSurveyRecord', surveyId })
-    });
-    const data = await res.json();
+    const data = await surveyAdminPost({ action: 'deleteSurveyRecord', surveyId });
     if (data.ok) {
       loadSurveyRecords();
-      if (typeof loadSurveyDashboard === 'function') loadSurveyDashboard();
+      if (typeof loadAdminLiveSummary === 'function') loadAdminLiveSummary();
     } else {
       alert(data.error || t.deleteFail);
     }
@@ -2661,16 +2692,12 @@ async function submitNewSurveyRecord(e) {
   ['Q02_Score', 'Q03_Score', 'Q04_Score', 'Q05_Score'].forEach(k => payload[k] = payload.Q01_Score);
 
   try {
-    const res = await fetch(SURVEY_API_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action: 'addSurveyRecord', payload })
-    });
-    const data = await res.json();
+    const data = await surveyAdminPost({ action: 'addSurveyRecord', payload });
     if (data.ok) {
       form.reset();
       toggleAddSurveyForm();
       loadSurveyRecords();
-      if (typeof loadSurveyDashboard === 'function') loadSurveyDashboard();
+      if (typeof loadAdminLiveSummary === 'function') loadAdminLiveSummary();
     } else {
       alert(data.error || t.saveFail);
     }
@@ -2678,9 +2705,6 @@ async function submitNewSurveyRecord(e) {
     alert(t.saveError);
   }
 }
-
-// تهيئة اللغة الافتراضية عند تحميل الصفحة
-setSurveyAdminLang('ar');
   </script>
 </body>
 </html>
