@@ -2531,23 +2531,28 @@ function loadSurveyRecords() {
   const t = SURVEY_ADMIN_I18N[currentSurveyLang];
   const tbody = document.getElementById('surveyRecordsBody');
   if (!tbody) return;
-  tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-500">${t.loading}</td></tr>`;
+  tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-slate-500">${t.loading}</td></tr>`;
 
   callSurveyBackend(
     'getSurveyRecords',
     undefined,
     function (res) {
-      const payload = (res && res.records) ? res : (res && res.data ? res.data : {});
-      cachedSurveyRecords = Array.isArray(payload.records) ? payload.records : [];
-      if (!cachedSurveyRecords.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-slate-400">${t.noRecords}</td></tr>`;
-        return;
+      try {
+        const payload = (res && res.records) ? res : (res && res.data ? res.data : {});
+        cachedSurveyRecords = Array.isArray(payload.records) ? payload.records : [];
+        if (!cachedSurveyRecords.length) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-slate-400">${t.noRecords}</td></tr>`;
+          return;
+        }
+        applySurveyFilters();
+      } catch (e) {
+        console.error('Error processing survey records:', e);
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-red-500">${t.connError}</td></tr>`;
       }
-      applySurveyFilters();
     },
     function (err) {
       console.error('loadSurveyRecords error:', err);
-      tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-red-500">${t.connError}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-red-500">${t.connError}</td></tr>`;
     }
   );
 }
