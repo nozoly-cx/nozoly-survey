@@ -2527,6 +2527,59 @@ function goToSurveyPage(page) {
   renderSurveyRecords();
 }
 
+function renderSurveyRecords() {
+  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
+  const tbody = document.getElementById('surveyRecordsBody');
+  if (!tbody) return;
+
+  if (!cachedSurveyRecords.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-slate-400">${t.emptyHint}</td></tr>`;
+    document.getElementById('saPageInfo').textContent = t.pageInfo(1, 1, 0);
+    document.getElementById('saPrevPage').disabled = true;
+    document.getElementById('saNextPage').disabled = true;
+    return;
+  }
+
+  if (!filteredSurveyRecords.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-slate-400">${t.noMatch}</td></tr>`;
+    document.getElementById('saPageInfo').textContent = t.pageInfo(1, 1, 0);
+    document.getElementById('saPrevPage').disabled = true;
+    document.getElementById('saNextPage').disabled = true;
+    return;
+  }
+
+  const totalPages = Math.max(1, Math.ceil(filteredSurveyRecords.length / surveyPageSize));
+  if (currentSurveyPage > totalPages) currentSurveyPage = totalPages;
+
+  const start = (currentSurveyPage - 1) * surveyPageSize;
+  const pageItems = filteredSurveyRecords.slice(start, start + surveyPageSize);
+
+  tbody.innerHTML = pageItems.map(r => {
+    const rAssist = String(r.Needs_Assistance || '').trim().toLowerCase();
+    const isYes = rAssist.includes('نعم') || rAssist === 'yes' || rAssist === 'ya';
+    const assistText = isYes ? t.yesShort : t.noShort;
+    const stageText = t.stages[r.Stage] || r.Stage_Name || (r.Stage || '-');
+    return `
+      <tr class="hover:bg-slate-50">
+        <td class="px-3 py-2 font-mono text-[11px] font-bold text-[#1A4B82]">${r.Survey_ID || '-'}</td>
+        <td class="px-3 py-2 whitespace-nowrap">${r.Submission_Date || '-'}</td>
+        <td class="px-3 py-2">${r.Center_Number || '-'} / ${r.Group_Number || '-'}</td>
+        <td class="px-3 py-2">${r.Nationality || '-'}</td>
+        <td class="px-3 py-2">${stageText}</td>
+        <td class="px-3 py-2">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isYes ? 'bg-red-100 text-red-700' : 'bg-emerald-50 text-emerald-700'}">
+            ${assistText}
+          </span>
+        </td>
+        <td class="px-3 py-2 font-bold">${r.Q01_Score || '-'} / 5</td>
+      </tr>`;
+  }).join('');
+
+  document.getElementById('saPageInfo').textContent = t.pageInfo(currentSurveyPage, totalPages, filteredSurveyRecords.length);
+  document.getElementById('saPrevPage').disabled = currentSurveyPage <= 1;
+  document.getElementById('saNextPage').disabled = currentSurveyPage >= totalPages;
+}
+
 function loadSurveyRecords() {
   const t = SURVEY_ADMIN_I18N[currentSurveyLang];
   const tbody = document.getElementById('surveyRecordsBody');
@@ -2557,59 +2610,7 @@ function loadSurveyRecords() {
   );
 }
 
-function confirmDeleteSurvey(surveyId) {
-  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
-  if (!confirm(t.confirmDelete(surveyId))) return;
-
-  callSurveyBackend(
-    'deleteSurveyRecord',
-    { surveyId: surveyId },
-    function (res) {
-      const data = (res && res.ok !== undefined) ? res : (res && res.data ? res.data : {});
-      if (data.ok || res.ok) {
-        loadSurveyRecords();
-        if (typeof loadAdminLiveSummary === 'function') loadAdminLiveSummary();
-      } else {
-        alert(data.error || t.deleteFail);
-      }
-    },
-    function (err) {
-      console.error('deleteSurveyRecord error:', err);
-      alert(t.deleteError);
-    }
-  );
-}
-
-function submitNewSurveyRecord(e) {
-  e.preventDefault();
-  const t = SURVEY_ADMIN_I18N[currentSurveyLang];
-  const form = e.target;
-  const payload = Object.fromEntries(new FormData(form).entries());
-  payload.Language = t.langName;
-  ['Q02_Score', 'Q03_Score', 'Q04_Score', 'Q05_Score'].forEach(k => payload[k] = payload.Q01_Score);
-
-  callSurveyBackend(
-    'addSurveyRecord',
-    { payload: payload },
-    function (res) {
-      const data = (res && res.ok !== undefined) ? res : (res && res.data ? res.data : {});
-      if (data.ok || res.ok) {
-        form.reset();
-        toggleAddSurveyForm();
-        loadSurveyRecords();
-        if (typeof loadAdminLiveSummary === 'function') loadAdminLiveSummary();
-      } else {
-        alert(data.error || t.saveFail);
-      }
-    },
-    function (err) {
-      console.error('addSurveyRecord error:', err);
-      alert(t.saveError);
-    }
-  );
-}
-
 setSurveyAdminLang('ar');
-  </script>
+</script>
 </body>
 </html>
