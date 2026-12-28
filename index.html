@@ -315,7 +315,28 @@
             </button>
           </div>
         </div>
-
+        <!-- الموقع الجغرافي (GPS) -->
+<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-2">
+  <div class="flex items-center gap-2.5 min-w-0">
+    <span class="w-8 h-8 rounded-lg bg-blue-50 text-[#1A4B82] flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-location-dot"></i>
+    </span>
+    <div class="min-w-0">
+      <div class="text-xs font-extrabold text-slate-700" id="lblSurveyGps">الموقع الجغرافي (GPS)</div>
+      <div id="surveyGpsStatus" class="text-[11px] font-bold text-slate-500 truncate">جارِ تحديد الموقع تلقائياً...</div>
+      <a id="surveyGpsMapLink" href="#" target="_blank" rel="noopener"
+        class="hidden inline-flex items-center gap-1 text-[11px] font-bold text-[#1A4B82] hover:underline mt-0.5">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>عرض على الخريطة</span>
+      </a>
+    </div>
+  </div>
+  <button type="button" onclick="captureSurveyGPS(true)"
+    class="shrink-0 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+    <i class="fa-solid fa-crosshairs ml-1"></i>
+    <span>تحديث</span>
+  </button>
+</div>
         <div id="step1Error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-3 rounded-xl"></div>
 
         <button type="button" onclick="goToStep2()" id="btnStartStage" class="w-full bg-[#1A4B82] hover:bg-[#103158] active:scale-[0.99] text-white font-extrabold py-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-base">
@@ -1463,8 +1484,11 @@
         Needs_Assistance: state.assistance,
         Overall_Satisfaction: "",
         Notes: finalNotes,
-        Overall_Score: avgScore
-      };
+        Overall_Score: avgScore,
+        gpsLat: surveyGPS.lat,
+        gpsLng: surveyGPS.lng,
+        gpsLink: surveyGPS.link
+        };
 
       for (var i = 1; i <= 16; i++) {
         var key = "Q" + (i < 10 ? "0" + i : i) + "_Score";
@@ -2659,6 +2683,48 @@ function updateFilterDropdowns() {
   }
 }
 setSurveyAdminLang('ar');
+var surveyGPS = { lat: "", lng: "", link: "" };
+
+function captureSurveyGPS(isManual) {
+  var statusEl = document.getElementById("surveyGpsStatus");
+  var linkEl = document.getElementById("surveyGpsMapLink");
+
+  if (!navigator.geolocation) {
+    if (statusEl) statusEl.textContent = "المتصفح لا يدعم تحديد الموقع.";
+    return;
+  }
+
+  if (statusEl) statusEl.textContent = "جارِ تحديد الموقع...";
+  if (linkEl) linkEl.classList.add("hidden");
+
+  navigator.geolocation.getCurrentPosition(
+    function (pos) {
+      var lat = pos.coords.latitude.toFixed(6);
+      var lng = pos.coords.longitude.toFixed(6);
+      var mapUrl = "https://www.google.com/maps?q=" + lat + "," + lng;
+
+      surveyGPS = { lat: lat, lng: lng, link: mapUrl };
+
+      if (statusEl) statusEl.textContent = lat + ", " + lng;
+      if (linkEl) {
+        linkEl.href = mapUrl;
+        linkEl.classList.remove("hidden");
+      }
+    },
+    function () {
+      if (statusEl) {
+        statusEl.textContent = isManual
+          ? "تعذّر تحديد الموقع، يرجى السماح بالوصول للموقع."
+          : "اضغط «تحديث» لتحديد الموقع الجغرافي.";
+      }
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+  );
+}
+
+window.addEventListener("load", function () {
+  captureSurveyGPS(false);
+});
 </script>
 </body>
 </html>
