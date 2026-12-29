@@ -327,14 +327,15 @@
       <a id="surveyGpsMapLink" href="#" target="_blank" rel="noopener"
         class="hidden inline-flex items-center gap-1 text-[11px] font-bold text-[#1A4B82] hover:underline mt-0.5">
         <i class="fa-solid fa-map-location-dot"></i>
-        <span>عرض على الخريطة</span>
+        <span id="txtSurveyGpsMap">عرض على الخريطة</span>
       </a>
     </div>
   </div>
   <button type="button" onclick="captureSurveyGPS(true)"
     class="shrink-0 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-lg transition">
     <i class="fa-solid fa-crosshairs ml-1"></i>
-    <span>تحديث</span>
+    <span id="txtSurveyGpsRefresh">تحديث</span>
+```[cite: 14]
   </button>
 </div>
         <div id="step1Error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-3 rounded-xl"></div>
@@ -1744,50 +1745,126 @@
                   '<tbody>' + rowsHtml + footerRowHtml + '</tbody>' +
                 '</table>' +
               '</div>' +
+            '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">' +
+            '<div class="bg-white border border-slate-200 rounded-xl p-3">' +
+              '<div class="flex items-center justify-between mb-2">' +
+                '<div class="text-xs font-extrabold text-[#1A4B82]">' + (getLangKey() === "en" ? "Average Rating per Stage (out of 5)" : (getLangKey() === "ms" ? "Purata Penilaian Setiap Peringkat (daripada 5)" : "متوسط التقييم لكل مرحلة (من 5)")) + '</div>' +
+                '<span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">0 – 5</span>' +
+              '</div>' +
+              '<div style="height:290px; position:relative;"><canvas id="stagesPerfChart"></canvas></div>' +
             '</div>' +
             '<div class="bg-white border border-slate-200 rounded-xl p-3">' +
-              '<div class="text-xs font-extrabold text-[#1A4B82] mb-2">مقارنة متوسط التقييم وعدد الاستبيانات عبر المراحل الـ 13</div>' +
-              '<div style="height:190px; position:relative;"><canvas id="stagesPerfChart"></canvas></div>' +
-            '</div>';
+              '<div class="flex items-center justify-between mb-2">' +
+                '<div class="text-xs font-extrabold text-[#1A4B82]">' + (getLangKey() === "en" ? "Survey Distribution (Active Stages)" : (getLangKey() === "ms" ? "Taburan Soal Selidik (Peringkat Aktif)" : "توزيع عدد الاستبيانات (المراحل النشطة)")) + '</div>' +
+                '<span id="activeStagesBadge" class="text-[10px] font-bold text-[#1A4B82] bg-blue-50 px-2 py-0.5 rounded-full"></span>' +
+              '</div>' +
+              '<div style="height:290px; position:relative;">' +
+                '<canvas id="stagesCountChart"></canvas>' +
+                '<div id="doughnutCenterTotal" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-8"></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
 
-          if (typeof Chart !== "undefined") {
-            if (window._nozolyStagesChart) {
-              window._nozolyStagesChart.destroy();
-            }
-            var ctx = document.getElementById("stagesPerfChart");
-            if (ctx) {
-              window._nozolyStagesChart = new Chart(ctx, {
-                type: "bar",
-                data: {
-                  labels: chartLabels,
-                  datasets: [
-                    {
-                      label: (getLangKey() === "en") ? "Avg. Rating (out of 5)" : (getLangKey() === "ms" ? "Purata Penilaian (daripada 5)" : "متوسط التقييم (من 5)"),
-                      data: chartAvgs,
-                      backgroundColor: "#1A4B82",
-                      borderRadius: 4
-                    },
-                    {
-                      label: (getLangKey() === "en") ? "Surveys Count" : (getLangKey() === "ms" ? "Bilangan Soal Selidik" : "عدد الاستبيانات"),
-                      data: chartCounts,
-                      backgroundColor: "#008B9B",
-                      borderRadius: 4
-                    }
-                  ]
+        if (typeof Chart !== "undefined") {
+          if (window._nozolyStagesChart) { window._nozolyStagesChart.destroy(); }
+          if (window._nozolyCountsChart) { window._nozolyCountsChart.destroy(); }
+
+          var langNow = getLangKey();
+
+          // 1) مخطط الأشرطة الأفقية لمتوسط التقييم (بألوان ذكية حسب الأداء)
+          var ctxAvg = document.getElementById("stagesPerfChart");
+          if (ctxAvg) {
+            var avgColors = chartAvgs.map(function(v) {
+              var num = Number(v) || 0;
+              if (num >= 4) return "#10B981";      // ممتاز - أخضر زمردي
+              if (num >= 3) return "#2563EB";      // جيد - أزرق ملكي
+              if (num >= 2.5) return "#F59E0B";    // متوسط - كهرماني
+              if (num > 0) return "#EF4444";       // حرج - أحمر
+              return "#E2E8F0";
+            });
+            window._nozolyStagesChart = new Chart(ctxAvg, {
+              type: "bar",
+              data: {
+                labels: chartLabels,
+                datasets: [{
+                  label: langNow === "en" ? "Avg. Rating" : (langNow === "ms" ? "Purata Penilaian" : "متوسط التقييم"),
+                  data: chartAvgs,
+                  backgroundColor: avgColors,
+                  borderRadius: 6,
+                  barThickness: 12
+                }]
+              },
+              options: {
+                indexAxis: "y",
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: { display: false }
                 },
-                options: {
-                  responsive: true,
-                  maintainAspectRatio: false,
-                  plugins: {
-                    legend: { position: "bottom", labels: { font: { family: "Cairo", size: 11 } } }
-                  },
-                  scales: {
-                    y: { beginAtZero: true, suggestedMax: 5 }
+                scales: {
+                  x: { beginAtZero: true, max: 5, grid: { color: "#F1F5F9" }, ticks: { font: { family: "Cairo", size: 10 } } },
+                  y: { grid: { display: false }, ticks: { font: { family: "Cairo", size: 10 } } }
+                }
+              }
+            });
+          }
+
+          // 2) المخطط الدائري المجوّف لتوزيع الاستبيانات (المراحل النشطة فقط بألوان متباينة)
+          var ctxCnt = document.getElementById("stagesCountChart");
+          if (ctxCnt) {
+            var activeLabels = [];
+            var activeCounts = [];
+            var totalSurveysCount = 0;
+            for (var ci = 0; ci < chartCounts.length; ci++) {
+              var cVal = Number(chartCounts[ci]) || 0;
+              if (cVal > 0) {
+                activeLabels.push(chartLabels[ci]);
+                activeCounts.push(cVal);
+                totalSurveysCount += cVal;
+              }
+            }
+
+            var badgeEl = document.getElementById("activeStagesBadge");
+            if (badgeEl) {
+              badgeEl.textContent = langNow === "en" ? (activeLabels.length + " Active") : (langNow === "ms" ? (activeLabels.length + " Aktif") : (activeLabels.length + " مراحل نشطة"));
+            }
+            var centerEl = document.getElementById("doughnutCenterTotal");
+            if (centerEl) {
+              centerEl.innerHTML = '<div class="text-2xl font-black text-[#1A4B82] leading-none">' + totalSurveysCount + '</div>' +
+                '<div class="text-[10px] font-bold text-slate-400 mt-1">' + (langNow === "en" ? "Total Surveys" : (langNow === "ms" ? "Jumlah" : "إجمالي الاستبيانات")) + '</div>';
+            }
+
+            var doughnutPalette = [
+              "#1A4B82", "#0D9488", "#6366F1", "#F59E0B", "#10B981",
+              "#EC4899", "#0284C7", "#8B5CF6", "#EA580C", "#14B8A6",
+              "#3B82F6", "#84CC16", "#D946EF"
+            ];
+
+            window._nozolyCountsChart = new Chart(ctxCnt, {
+              type: "doughnut",
+              data: {
+                labels: activeLabels.length ? activeLabels : [langNow === "en" ? "No Data" : "لا توجد بيانات"],
+                datasets: [{
+                  data: activeCounts.length ? activeCounts : [1],
+                  backgroundColor: activeCounts.length ? doughnutPalette.slice(0, activeCounts.length) : ["#E2E8F0"],
+                  borderColor: "#ffffff",
+                  borderWidth: 2
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: "66%",
+                plugins: {
+                  legend: {
+                    position: "bottom",
+                    labels: { usePointStyle: true, pointStyle: "circle", boxWidth: 8, font: { family: "Cairo", size: 10 } }
                   }
                 }
-              });
-            }
+              }
+            });
           }
+        }
         },
         function(err) {
           if (dashEl) dashEl.innerHTML = '<div class="text-red-600 text-xs font-bold">خطأ: ' + (err && err.message ? err.message : err) + '</div>';
@@ -2583,11 +2660,14 @@ function renderSurveyRecords() {
     const isYes = rAssist.includes('نعم') || rAssist === 'yes' || rAssist === 'ya';
     const assistText = isYes ? t.yesShort : t.noShort;
     const stageText = t.stages[r.Stage] || r.Stage_Name || (r.Stage || '-');
+    const gpsBtn = r.GPS_Link
+  ? `<a href="${r.GPS_Link}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[10px] font-bold text-[#1A4B82] hover:underline mr-1"><i class="fa-solid fa-map-location-dot"></i><span>${currentSurveyLang === 'ar' ? 'خريطة' : 'Map'}</span></a>`
+  : '';
     return `
       <tr class="hover:bg-slate-50">
         <td class="px-3 py-2 font-mono text-[11px] font-bold text-[#1A4B82]">${r.Survey_ID || '-'}</td>
         <td class="px-3 py-2 whitespace-nowrap">${r.Submission_Date || '-'}</td>
-        <td class="px-3 py-2">${r.Center_Number || '-'} / ${r.Group_Number || '-'}</td>
+        <td class="px-3 py-2">${r.Center_Number || '-'} / ${r.Group_Number || '-'} ${gpsBtn}</td>
         <td class="px-3 py-2">${r.Nationality || '-'}</td>
         <td class="px-3 py-2">${stageText}</td>
         <td class="px-3 py-2">
@@ -2683,18 +2763,72 @@ function updateFilterDropdowns() {
   }
 }
 setSurveyAdminLang('ar');
-var surveyGPS = { lat: "", lng: "", link: "" };
+var surveyGPS = { lat: "", lng: "", link: "", state: "loading" };
+
+var GPS_I18N = {
+  ar: {
+    label: "الموقع الجغرافي (GPS)",
+    loading: "جارِ تحديد الموقع تلقائياً...",
+    refresh: "تحديث",
+    map: "عرض على الخريطة",
+    unsupported: "المتصفح لا يدعم تحديد الموقع.",
+    denied: "تعذّر تحديد الموقع، يرجى السماح بالوصول للموقع.",
+    retry: "اضغط «تحديث» لتحديد الموقع الجغرافي."
+  },
+  en: {
+    label: "GPS Location",
+    loading: "Detecting location automatically...",
+    refresh: "Refresh",
+    map: "View on Map",
+    unsupported: "Geolocation is not supported by this browser.",
+    denied: "Unable to get location. Please allow location access.",
+    retry: "Tap Refresh to capture GPS location."
+  },
+  ms: {
+    label: "Lokasi GPS",
+    loading: "Mengesan lokasi secara automatik...",
+    refresh: "Kemas kini",
+    map: "Lihat di Peta",
+    unsupported: "Pelayar ini tidak menyokong pengesanan lokasi.",
+    denied: "Gagal mengesan lokasi. Sila benarkan akses lokasi.",
+    retry: "Tekan Kemas kini untuk mendapatkan lokasi GPS."
+  }
+};
+
+function getGpsText() {
+  var lang = (typeof getLangKey === "function") ? getLangKey() : "ar";
+  return GPS_I18N[lang] || GPS_I18N.ar;
+}
+
+function updateSurveyGpsUI() {
+  var g = getGpsText();
+  var lblEl = document.getElementById("lblSurveyGps");
+  var mapTxtEl = document.getElementById("txtSurveyGpsMap");
+  var refTxtEl = document.getElementById("txtSurveyGpsRefresh");
+  var statusEl = document.getElementById("surveyGpsStatus");
+
+  if (lblEl) lblEl.textContent = g.label;
+  if (mapTxtEl) mapTxtEl.textContent = g.map;
+  if (refTxtEl) refTxtEl.textContent = g.refresh;
+
+  if (statusEl && surveyGPS.state !== "ok") {
+    statusEl.textContent = g[surveyGPS.state] || g.loading;
+  }
+}
 
 function captureSurveyGPS(isManual) {
   var statusEl = document.getElementById("surveyGpsStatus");
   var linkEl = document.getElementById("surveyGpsMapLink");
+  var g = getGpsText();
 
   if (!navigator.geolocation) {
-    if (statusEl) statusEl.textContent = "المتصفح لا يدعم تحديد الموقع.";
+    surveyGPS.state = "unsupported";
+    if (statusEl) statusEl.textContent = g.unsupported;
     return;
   }
 
-  if (statusEl) statusEl.textContent = "جارِ تحديد الموقع...";
+  surveyGPS.state = "loading";
+  if (statusEl) statusEl.textContent = g.loading;
   if (linkEl) linkEl.classList.add("hidden");
 
   navigator.geolocation.getCurrentPosition(
@@ -2703,7 +2837,7 @@ function captureSurveyGPS(isManual) {
       var lng = pos.coords.longitude.toFixed(6);
       var mapUrl = "https://www.google.com/maps?q=" + lat + "," + lng;
 
-      surveyGPS = { lat: lat, lng: lng, link: mapUrl };
+      surveyGPS = { lat: lat, lng: lng, link: mapUrl, state: "ok" };
 
       if (statusEl) statusEl.textContent = lat + ", " + lng;
       if (linkEl) {
@@ -2712,17 +2846,24 @@ function captureSurveyGPS(isManual) {
       }
     },
     function () {
-      if (statusEl) {
-        statusEl.textContent = isManual
-          ? "تعذّر تحديد الموقع، يرجى السماح بالوصول للموقع."
-          : "اضغط «تحديث» لتحديد الموقع الجغرافي.";
-      }
+      surveyGPS.state = isManual ? "denied" : "retry";
+      updateSurveyGpsUI();
     },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
   );
 }
 
+// ربط تحديث نصوص الـ GPS تلقائياً عند تغيير لغة الاستبيان
+if (typeof applyFullTranslation === "function") {
+  var _origApplyTransForGps = applyFullTranslation;
+  applyFullTranslation = function () {
+    _origApplyTransForGps.apply(this, arguments);
+    updateSurveyGpsUI();
+  };
+}
+
 window.addEventListener("load", function () {
+  updateSurveyGpsUI();
   captureSurveyGPS(false);
 });
 </script>
